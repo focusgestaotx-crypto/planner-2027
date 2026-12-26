@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-9zQ4ped2PsLymWrbGw+3WPasK0DW6S5aZtFAMCBYcaQ=' 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-ZmbVxTvR2+nhFQmQpCBLJuI1kNfxtDryPREvPkw58uQ=' 'sha256-s5ZzEAnqJg6gw2a4jSY6tks2fhgUYPuZ93ir22Hh2sw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://xwfiqkiorhoioottozil.supabase.co https://image.tmdb.org https://covers.openlibrary.org https://archive.org https://*.archive.org https://books.google.com https://books.googleusercontent.com; connect-src 'self' https://xwfiqkiorhoioottozil.supabase.co wss://xwfiqkiorhoioottozil.supabase.co; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-9zQ4ped2PsLymWrbGw+3WPasK0DW6S5aZtFAMCBYcaQ=' 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-dwLlXmYyKqHZLCanMOPLNuJDwrwpMVXsCSKRjTnJXp4=' 'sha256-s5ZzEAnqJg6gw2a4jSY6tks2fhgUYPuZ93ir22Hh2sw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://xwfiqkiorhoioottozil.supabase.co https://image.tmdb.org https://covers.openlibrary.org https://archive.org https://*.archive.org https://books.google.com https://books.googleusercontent.com; connect-src 'self' https://xwfiqkiorhoioottozil.supabase.co wss://xwfiqkiorhoioottozil.supabase.co; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <title>Planner 2027</title>
 <script>try{if(window.top!==window.self&&/github\.io$/.test(location.hostname))document.documentElement.style.display="none"}catch(e){document.documentElement.style.display="none"}try{if(localStorage.getItem("menuCol")==="1")document.documentElement.classList.add("col");var t=localStorage.getItem("tema");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
@@ -1940,7 +1940,9 @@ function rNF(){if(!$('nfRows')||!NF)return;if(!NF.ld)nfStatus();
   const f=$('nfBF');f&&f.addEventListener('submit',nfBuscar);
   // fileiras
   const L=T.filter(x=>x.k==='livros'),F=T.filter(x=>x.k==='filmes');
-  $('nfRows').innerHTML=nfFileira('Continuar',lendo,'c')
+  const semL=L.filter(x=>!x.capa).length,semF=F.filter(x=>!x.capa).length,semT=NF.st&&NF.st.tmdb;
+  const faixa=(semL||semF)?`<div class="nfFaixa" role="status"><span>🖼️ <b>${[semL?semL+(semL>1?' livros':' livro'):'',semF?semF+(semF>1?' filmes':' filme'):''].filter(Boolean).join(' e ')}</b> sem capa.${semF&&!semT?' Os filmes precisam do TMDB conectado (aba Descobrir).':''}</span><button class="btn acc" type="button" data-nf="capas" ${NF.capando?'disabled':''}>${NF.capando?esc(NF.capando):'Pôr capas em tudo'}</button></div>`:'';
+  $('nfRows').innerHTML=faixa+nfFileira('Continuar',lendo,'c')
     +nfFileira('Minha lista · livros',L.filter(x=>x.status==='Quero ler').sort(nfRec),'l')
     +nfFileira('Minha lista · filmes',F.filter(x=>x.status==='Quero ver'&&x.tipo==='Filme').sort(nfRec),'f')
     +nfFileira('Documentários',F.filter(x=>x.tipo==='Documentário'&&x.status!=='Já vi').sort(nfRec),'d')
@@ -2036,6 +2038,15 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-nf]'
     setField(c.k,c.it.id,'capa',x.capa);if(!c.it.ext)setField(c.k,c.it.id,'ext',x.ext);if(!c.it.sinopse&&x.sinopse)setField(c.k,c.it.id,'sinopse',x.sinopse);if(!c.it.ano&&x.ano)setField(c.k,c.it.id,'ano',x.ano);
     if(c.k==='livros'&&!+c.it.paginas&&x.paginas)setField(c.k,c.it.id,'paginas',x.paginas);if(c.k==='livros'&&!c.it.autor&&x.autor)setField(c.k,c.it.id,'autor',x.autor);
     render();nfAbre({k:c.k,id:c.it.id},true)}
+  else if(a==='capas'){if(NF.capando)return;const fila=nfTodos().filter(x=>!x.capa&&x.titulo&&(x.k==='livros'||(NF.st&&NF.st.tmdb)));if(!fila.length){toast('Conecte o TMDB para as capas dos filmes');return}
+    let ok=0,n=0;const sim=(a,b)=>{a=semAc(a).replace(/[^a-z0-9 ]/g,'');b=semAc(b).replace(/[^a-z0-9 ]/g,'');return a===b?3:(a.includes(b)||b.includes(a))?2:0};
+    for(const x of fila){n++;NF.capando=`Buscando ${n} de ${fila.length}…`;rNF();
+      const r=await nfCall({acao:'buscar',q:x.k==='livros'&&x.autor?x.titulo+' '+x.autor:x.titulo,tipo:x.k==='livros'?'Livro':(x.tipo==='Série'?'Série':x.tipo==='Documentário'?'Documentário':'Filme')});
+      const L2=(r.lista||[]).filter(y=>y.capa);const m=L2.map(y=>[sim(y.titulo,x.titulo),y]).sort((a,b)=>b[0]-a[0])[0];
+      const y=m&&m[0]>0?m[1]:L2[0];if(!y)continue;ok++;
+      setField(x.k,x.id,'capa',y.capa);if(!x.ext)setField(x.k,x.id,'ext',y.ext);if(!x.sinopse&&y.sinopse)setField(x.k,x.id,'sinopse',y.sinopse);if(!x.ano&&y.ano)setField(x.k,x.id,'ano',y.ano);
+      if(x.k==='livros'){if(!+x.paginas&&y.paginas)setField('livros',x.id,'paginas',y.paginas);if(!x.autor&&y.autor)setField('livros',x.id,'autor',y.autor)}}
+    NF.capando='';toast(ok?`Pronto: ${ok} ${ok>1?'capas encontradas':'capa encontrada'}${ok<fila.length?' · '+(fila.length-ok)+' sem resultado (use "Buscar capa" na ficha)':''}`:'Não achei as capas. Tente pela ficha de cada um.');vib(10);render()}
   else if(a==='tema'){NF.tema=b.dataset.v;NF.erroD='';rNFDesc();if(NF.tema==='livre')setTimeout(()=>{const t=$('nfTL');t&&t.focus()},30)}
   else if(a==='dtipo'){NF.dtipo=b.dataset.v;NF.erroD='';rNFDesc()}
   else if(a==='sortear'){vib(8);nfSortear()}
@@ -2502,6 +2513,7 @@ a.dchip:hover{background:rgba(255,255,255,.18)}
 .nfBusca{display:flex;gap:8px}.nfBusca input{flex:1;min-width:0;min-height:48px;font-size:16px}
 .nfTipos{display:flex;flex-wrap:wrap;gap:6px}.nfTipos .btn{min-height:36px;padding:4px 14px}
 .nfErro{margin:0;color:var(--rosa);font-size:14px}.nfDica{margin:0;color:var(--mut);font-size:12.5px}
+.nfFaixa{margin-top:14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between;padding:12px 14px;border-radius:16px;background:var(--tint);font-size:14.5px}
 .nfRow{margin-top:18px}.nfRow h3{margin:0 0 8px;font-size:17px;display:flex;align-items:baseline;gap:8px}.nfRow h3 small{color:var(--mut);font-size:13px;font-weight:600}
 .nfTrilho{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(108px,30vw,150px);gap:12px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x mandatory;scrollbar-width:thin;overscroll-behavior-x:contain}
 .nfTrilho>*{scroll-snap-align:start}
