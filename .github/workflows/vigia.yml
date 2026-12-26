@@ -1,0 +1,29 @@
+# Vigia do Planner 2027: a cada 6 horas confere se o site e o banco estão no ar.
+# Se algum cair, a execução falha e o GitHub manda e-mail para o dono do repositório.
+# Também dá para rodar na hora: aba Actions › Vigia do site › Run workflow.
+name: Vigia do site
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  vigia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Site no ar
+        run: |
+          for i in 1 2 3; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 https://focusgestaotx-crypto.github.io/planner-2027/) || code=000
+            echo "tentativa $i: site respondeu $code"; [ "$code" = "200" ] && exit 0; sleep 20
+          done
+          echo "::error::O site não respondeu"; exit 1
+      - name: Banco no ar
+        run: |
+          for i in 1 2 3; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 -H "apikey: sb_publishable_F1F3RFhuAn7yfiFeHomkyQ_u4zjTnYP" https://xwfiqkiorhoioottozil.supabase.co/auth/v1/health) || code=000
+            echo "tentativa $i: banco respondeu $code"; [ "$code" = "200" ] && exit 0; sleep 20
+          done
+          echo "::error::O banco (Supabase) não respondeu"; exit 1
