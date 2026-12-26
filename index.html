@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-9zQ4ped2PsLymWrbGw+3WPasK0DW6S5aZtFAMCBYcaQ=' 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-vEpNH/lbGil3tffXumenJB5Ryk/V34LIEjzOOCOLGXA=' 'sha256-s5ZzEAnqJg6gw2a4jSY6tks2fhgUYPuZ93ir22Hh2sw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://xwfiqkiorhoioottozil.supabase.co https://image.tmdb.org https://covers.openlibrary.org https://archive.org https://*.archive.org https://books.google.com https://books.googleusercontent.com; connect-src 'self' https://xwfiqkiorhoioottozil.supabase.co wss://xwfiqkiorhoioottozil.supabase.co; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-9zQ4ped2PsLymWrbGw+3WPasK0DW6S5aZtFAMCBYcaQ=' 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-ZmbVxTvR2+nhFQmQpCBLJuI1kNfxtDryPREvPkw58uQ=' 'sha256-s5ZzEAnqJg6gw2a4jSY6tks2fhgUYPuZ93ir22Hh2sw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://xwfiqkiorhoioottozil.supabase.co https://image.tmdb.org https://covers.openlibrary.org https://archive.org https://*.archive.org https://books.google.com https://books.googleusercontent.com; connect-src 'self' https://xwfiqkiorhoioottozil.supabase.co wss://xwfiqkiorhoioottozil.supabase.co; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <title>Planner 2027</title>
 <script>try{if(window.top!==window.self&&/github\.io$/.test(location.hostname))document.documentElement.style.display="none"}catch(e){document.documentElement.style.display="none"}try{if(localStorage.getItem("menuCol")==="1")document.documentElement.classList.add("col");var t=localStorage.getItem("tema");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
@@ -172,7 +172,7 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
 <div class="sf"><button id="sair" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10"/></svg><span>Sair</span></button></div></aside>
 <div id="scrim"></div>
 <header id="top"><button class="ic" id="menuB" aria-label="Abrir menu" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><h1>Planner <b>2027</b></h1><span id="pageT"></span><span id="st">Carregando…</span><button class="ic" id="temaB" type="button" aria-label="Trocar tema"></button></header><div id="offBar" role="status" hidden></div>
-<canvas id="fx" aria-hidden="true"></canvas><button id="fab" type="button" aria-label="Registrar rápido (atalho N)" title="Registrar rápido (N)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><dialog id="rapDlg" class="sheet" aria-label="Registrar rápido"></dialog><dialog id="palDlg" class="pal" aria-label="Busca rápida"></dialog><dialog id="trDlg" class="trFull" aria-label="Modo treino"></dialog><dialog id="nfDlg" class="sheet nfSheet" aria-label="Detalhes do título"></dialog><div id="toast" role="status"></div>
+<canvas id="fx" aria-hidden="true"></canvas><button id="fab" type="button" aria-label="Registrar rápido (atalho N)" title="Registrar rápido (N)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><dialog id="rapDlg" class="sheet" aria-label="Registrar rápido"></dialog><dialog id="palDlg" class="pal" aria-label="Busca rápida"></dialog><dialog id="trDlg" class="trFull" aria-label="Modo treino"></dialog><dialog id="diDlg" class="sheet diSheet" aria-label="Buscar alimento"></dialog><dialog id="nfDlg" class="sheet nfSheet" aria-label="Detalhes do título"></dialog><div id="toast" role="status"></div>
 
 <section class="view band" id="v-painel"><div class="wrap">
 <div id="dP"></div>
@@ -555,13 +555,14 @@ a.tg{color:inherit;text-decoration:underline;text-underline-offset:2px}
 <section class="view band" id="v-dieta"><div class="wrap">
 <style>.mk{display:grid;gap:4px}.mk .row input[type=time]{width:130px;flex:none}</style>
 <h2>Dieta</h2>
-<div class="row wr sb"><div class="seg" id="dDias"></div><label class="row" style="font-size:14px">Meta de calorias por dia<input id="dMeta" type="number" min="0" style="width:120px" data-a="dMeta"></label></div>
+<div id="dHoje"></div>
+<div id="dCard"><div class="row wr sb"><div class="seg" id="dDias"></div><div class="row wr" style="gap:12px"><label class="row" style="font-size:14px">Meta de calorias por dia<input id="dMeta" type="number" min="0" style="width:110px" data-a="dMeta"></label><label class="row" style="font-size:14px">Proteína (g)<input id="dProt" type="number" min="0" style="width:90px" aria-label="Meta de proteína por dia em gramas"></label></div></div>
 <div class="kpis" style="margin-top:14px"><div id="dTot"></div></div>
 <div class="bar" style="margin-bottom:16px"><i id="dBar"></i></div>
-<div class="grid" id="refs"></div>
+<div class="grid" id="refs"></div></div>
 <div class="grid sec">
 <div class="card"><h3>Regras</h3><div id="dRegras"></div><button class="btn alt" data-a="tAdd" data-t="dietaRegras" style="margin-top:8px">Adicionar regra</button></div>
-<div class="card"><div class="row sb wr"><h3 style="margin:0">Lista do mercado</h3><button class="btn alt" data-a="mercLimpa">Nova compra</button></div><p class="mut" id="mercT"></p><div id="merc"></div><form class="row wr" id="mf" style="margin-top:10px"><input id="mItem" placeholder="Item" required style="flex:2"><select id="mCat" style="flex:1"></select><button class="btn">Adicionar</button></form></div>
+<div class="card"><div class="row sb wr"><h3 style="margin:0">Lista do mercado</h3><div class="row wr" style="gap:8px"><button class="btn alt" type="button" data-di="gerar">Gerar do cardápio</button><button class="btn alt" data-a="mercLimpa">Nova compra</button></div></div><p class="mut" id="mercT"></p><div id="merc"></div><form class="row wr" id="mf" style="margin-top:10px"><input id="mItem" placeholder="Item" required style="flex:2"><select id="mCat" style="flex:1"></select><button class="btn">Adicionar</button></form></div>
 </div>
 <div class="card sec"><h3>Receitas</h3><div class="grid" id="recs"></div><button class="btn alt" data-a="tAdd" data-t="receitas" style="margin-top:12px">Nova receita</button></div>
 </div></section>
@@ -1297,6 +1298,7 @@ function rDieta(){
   const pend=M.mercado.filter(x=>!x.ok).length;$('mercT').textContent=pend+' itens para comprar · marque o que já está no carrinho';
   $('merc').innerHTML=MCAT.map(c=>{const L=M.mercado.filter(x=>x.cat===c);return L.length?`<p class="mut" style="margin:12px 0 2px;font-weight:700">${c}</p><ul class="list">${L.map(x=>`<li class="${x.ok?'done':''}"><label><input type="checkbox" data-a="t" data-t="mercado" data-f="ok" data-id="${esc(x.id)}" ${x.ok?'checked':''}><span>${esc(x.item)}</span></label><button class="x" data-a="tDel" data-t="mercado" data-id="${esc(x.id)}" aria-label="Remover item">×</button></li>`).join('')}</ul>`:''}).join('')||'<p class="mut">Lista vazia.</p>';
   $('recs').innerHTML=S.receitas.map(r=>`<div class="card" style="border:1px solid var(--line)"><div class="row">${cell('receitas',r,{k:'nome',l:'Receita'})}<button class="x" data-a="tDel" data-t="receitas" data-id="${esc(r.id)}" aria-label="Remover receita">×</button></div><div class="form" style="margin-top:8px"><label>Refeição${cell('receitas',r,{k:'cat',l:'Refeição',p:'Ex.: café da manhã'})}</label><label>Tempo${cell('receitas',r,{k:'tempo',l:'Tempo',p:'Ex.: 20 min'})}</label></div><label class="mut" style="display:grid;gap:4px;margin-top:8px">Ingredientes${cell('receitas',r,{k:'ing',l:'Ingredientes',t:'area'})}</label><label class="mut" style="display:grid;gap:4px;margin-top:8px">Modo de preparo${cell('receitas',r,{k:'prep',l:'Modo de preparo',t:'area'})}</label></div>`).join('')||'<p class="mut">Nenhuma receita ainda.</p>';
+  if(DT){const p=$('dProt');if(p&&document.activeElement!==p)p.value=+M.dietaProt||'';rDiCard();rDiHoje()}
 }
 
 /* ---------- estudos ---------- */
@@ -1808,6 +1810,7 @@ const RAP=[
   ['Venda','#painel',()=>dIr('qf','qDesc'),'<path d="M3 7h18l-2 12H5z"/><path d="M8 7a4 4 0 0 1 8 0"/>'],
   ['Compromisso','#agenda',()=>dIr('ef','eTit'),'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'],
   ['Cliente','#clientes',()=>dIr('cf','cNome'),'<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M19 8v6M16 11h6"/>'],
+  ['Comi algo','#dieta',()=>{stVai('dieta','hoje');diAbre('extra','lanche')},'<path d="M7 3v8a3 3 0 0 0 6 0V3M10 3v18M17 3c-1.5 2-2 4-2 7h4c0-3-.5-5-2-7zM17 10v11"/>'],
   ['Peso','#saude',()=>dIr('pesoF','pesoIn'),'<path d="M5 21h14l-2-12H7z"/><circle cx="12" cy="6" r="3"/>']];
 function vaiPara(h,fn){closeMenu();if(location.hash!==h){location.hash=h;setTimeout(fn,320)}else fn()}
 function abreRapido(){const d=$('rapDlg');if(!d)return;
@@ -1856,6 +1859,8 @@ var SUBT={
     r:[['hoje',/Treino de hoje/],['semana',/Cronograma|^tDias/],['evolucao',/Meus objetivos|Medidas|Minha evolução/]]},
   estudos:{t:[['bib','Biblioteca'],['desc','Descobrir'],['foco','Foco'],['lista','Editar listas']],
     r:[['bib',/^nf(Hero|Add|Rows)/],['desc',/^nfDesc/],['foco',/Pomodoro|Bloco de ideias/],['lista',/Leitura|^Livros|Filmes e séries/]]},
+  dieta:{t:[['hoje','Hoje'],['cardapio','Cardápio'],['mercado','Mercado'],['receitas','Receitas e regras']],
+    r:[['hoje',/^dHoje/],['cardapio',/^dCard/],['mercado',/Lista do mercado/],['receitas',/Regras|Receitas/]]},
   desejos:{t:[['lista','Meus desejos'],['ideias','Ideias'],['favoritos','Favoritos']],
     r:[['ideias',/Ideias para você|^ideias/],['favoritos',/favoritas|Favoritos/]]},
 };
@@ -2165,6 +2170,115 @@ function rTrEvo(){const el=$('tEvo');if(!el)return;const all=D.trs||{},tre=D.tre
   const s=$('tEvoSel');s&&s.addEventListener('change',()=>{TR.evo=s.value;rTrEvo()})}
 
 if(cur()==='treino')render();
+
+/* ---------- Dieta interativa: Hoje, busca na TACO, lembretes e mercado automático ---------- */
+var DT={q:'',res:[],sel:-1,qtd:'',med:'g',ref:'cafe',modo:'plano',carregando:false};
+let tacoP=null;
+function taco(){if(window.TACO)return Promise.resolve(window.TACO);if(tacoP)return tacoP;
+  tacoP=new Promise((ok,no)=>{const s=document.createElement('script');s.src='taco.js';s.onload=()=>ok(window.TACO);s.onerror=()=>{tacoP=null;no(new Error('taco'))};document.head.append(s)});return tacoP}
+const semAc2=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function diBusca(q){const T=window.TACO;if(!T)return[];const ts=semAc2(q).split(/[\s,]+/).filter(Boolean);if(!ts.length)return[];
+  const R=[];T.f.forEach((f,i)=>{const n=semAc2(f[0]);if(!ts.every(t=>n.includes(t)))return;let p=n.length;
+    if(n.startsWith(ts[0]))p-=100;if(/cozid|grelhad|assad|refogad/.test(n))p-=15;if(/\bcru\b|\bcrua\b/.test(n))p+=10;R.push([p,i])});
+  return R.sort((a,b)=>a[0]-b[0]).slice(0,30).map(x=>x[1])}
+const DIREF=()=>REFS;
+const diHoraMin=h=>{const m=/^(\d\d):(\d\d)$/.exec(h||'');return m?+m[1]*60+ +m[2]:null};
+const diNum=n=>Math.round(n).toLocaleString('pt-BR');
+function diTot(L){return L.reduce((a,x)=>({k:a.k+(+x.kcal||0),p:a.p+(+x.prot||0),c:a.c+(+x.carb||0),g:a.g+(+x.gord||0)}),{k:0,p:0,c:0,g:0})}
+
+/* aba Hoje da dieta */
+function rDiHoje(){const el=$('dHoje');if(!el)return;const k=hoje(),di=trDiSafe(),it=M.dietaItens.filter(x=>+x.dia===di);
+  D.die=D.die||{};D.dex=D.dex||{};const ok=D.die[k]||{},ex=D.dex[k]||[];
+  const comidos=[...it.filter(x=>ok[x.id]),...ex],T=diTot(comidos),P=diTot(it),meta=+M.dietaMeta||0,mp=+M.dietaProt||0;
+  const alvo=meta||P.k||0,pct=alvo?Math.min(1,T.k/alvo):0,R=54,C=2*Math.PI*R,agora=new Date().getHours()*60+new Date().getMinutes();
+  let prox=null;for(const [r] of DIREF()){const L=it.filter(x=>x.ref===r);const h=diHoraMin(M.dietaHoras[r]);if(L.length&&L.some(x=>!ok[x.id])&&h!=null&&h>=agora-30){prox=r;break}}
+  const agua=+D.agua[k]||0,lemb=(M.lembretes||[]).some(l=>String(l.id).startsWith('dieta-')&&l.on);
+  el.innerHTML=`<div class="diTopo"><div class="diAnel"><svg viewBox="0 0 128 128" aria-hidden="true"><circle cx="64" cy="64" r="${R}" class="bg"/><circle cx="64" cy="64" r="${R}" class="fg" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct)}"/></svg>
+      <div class="diAnelTx"><b>${diNum(T.k)}</b><span>${alvo?'de '+diNum(alvo)+' kcal':'kcal hoje'}</span></div></div>
+    <div class="diMac">${[['Proteína',T.p,mp,'g'],['Carboidrato',T.c,0,'g'],['Gordura',T.g,0,'g']].map(([n,v,m,u])=>`<div><span>${n}</span><b>${diNum(v)}${u}${m?` <small>de ${m}${u}</small>`:''}</b>${m?`<i class="bar"><i style="width:${Math.min(100,v/m*100)}%"></i></i>`:''}</div>`).join('')}
+      <div class="diAgua"><span>Água</span><b>${String(Math.round(agua*100)/100).replace('.',',')} L <small>de 3 L</small></b><div class="row" style="gap:6px"><button class="btn alt" type="button" data-a="agua" data-d="0.25">+250 ml</button><button class="btn alt" type="button" data-a="agua" data-d="0.5">+500 ml</button></div></div></div></div>
+  ${!it.length?`<div class="card diVazio"><b>Nenhum cardápio para ${esc(DIAS[di])}.</b><p class="mut">Monte as refeições de hoje buscando os alimentos na tabela TACO: as calorias e a proteína vêm sozinhas.</p><button class="btn acc" type="button" data-stk="cardapio">Montar cardápio</button></div>`:''}
+  <div class="diRefs">${DIREF().map(([r,n])=>{const L=it.filter(x=>x.ref===r),E=ex.filter(x=>x.ref===r);if(!L.length&&!E.length)return '';const t=diTot([...L.filter(x=>ok[x.id]),...E]),todos=L.length&&L.every(x=>ok[x.id]);
+    return `<div class="card diRef ${prox===r?'prox':''} ${todos?'feita':''}"><div class="diRh"><div><b>${n}</b><small>${esc(M.dietaHoras[r]||'')}${prox===r?' · <em>próxima</em>':''}</small></div><span class="diRk">${diNum(t.k)} kcal</span>${L.length&&!todos?`<button class="btn alt" type="button" data-di="tudo" data-ref="${r}">Comi tudo</button>`:''}</div>
+      <ul class="diItens">${L.map(x=>`<li class="${ok[x.id]?'ok':''}"><label><input type="checkbox" data-di="comi" data-id="${esc(x.id)}" ${ok[x.id]?'checked':''}><span>${esc(x.alimento||'Alimento')}</span></label><small>${diNum(+x.kcal||0)} kcal${+x.prot?' · '+diNum(+x.prot)+' g prot':''}</small></li>`).join('')}
+      ${E.map(x=>`<li class="ok extra"><span>➕ ${esc(x.alimento)}</span><small>${diNum(+x.kcal||0)} kcal</small><button class="x" type="button" data-di="exDel" data-id="${esc(x.id)}" aria-label="Remover ${esc(x.alimento)}">×</button></li>`).join('')}</ul>
+      <button class="diFora" type="button" data-di="abre" data-modo="extra" data-ref="${r}">+ comi algo fora do plano</button></div>`}).join('')}</div>
+  <button class="diFora solo" type="button" data-di="abre" data-modo="extra" data-ref="${prox||'lanche'}">+ registrar algo que comi</button>
+  <label class="diLemb"><input type="checkbox" data-di="lemb" ${lemb?'checked':''}><span><b>Lembrar das refeições no celular</b><small>Avisa no horário de cada refeição (precisa dos lembretes ativados em Hoje).</small></span></label>`}
+const trDiSafe=()=>(new Date().getDay()+6)%7;
+
+/* cardápio: lista compacta por refeição */
+function rDiCard(){const el=$('refs');if(!el)return;const it=M.dietaItens.filter(x=>+x.dia===dietaDia),T=diTot(it);
+  $('dTot').innerHTML=diNum(T.k)+' kcal<span>'+(+M.dietaMeta?'de '+diNum(+M.dietaMeta)+' kcal · ':'')+diNum(T.p)+' g de proteína planejados para '+DIAS[dietaDia]+'</span>';
+  el.innerHTML=DIREF().map(([r,n])=>{const L=it.filter(x=>x.ref===r),t=diTot(L);
+    return `<div class="card mk"><div class="row sb"><h3 style="margin:0">${n}</h3><input type="time" id="dh-${r}" data-a="dHora" data-r="${r}" value="${esc(M.dietaHoras[r]||'')}" aria-label="Horário do ${n}" style="width:130px"></div>
+      <span class="mut">${diNum(t.k)} kcal · ${diNum(t.p)} g prot</span>
+      <ul class="diItens edit">${L.map(x=>`<li><span>${esc(x.alimento||'Alimento')}</span><small>${diNum(+x.kcal||0)} kcal</small><button class="x" type="button" data-a="tDel" data-t="dietaItens" data-id="${esc(x.id)}" aria-label="Remover ${esc(x.alimento||'alimento')}">×</button></li>`).join('')}</ul>
+      <div class="row wr" style="gap:8px"><button class="btn acc" type="button" data-di="abre" data-modo="plano" data-ref="${r}">+ alimento</button><button class="btn alt" type="button" data-a="tAdd" data-t="dietaItens" data-dia="${dietaDia}" data-ref="${r}" title="Adicionar escrevendo à mão">+ à mão</button></div>
+      ${L.some(x=>!x.g)?`<details class="diEd"><summary>Editar nomes e calorias</summary>${tbl('dietaItens',L,[{k:'alimento',l:'Alimento'},{k:'kcal',l:'kcal',t:'num'},{k:'prot',l:'Prot (g)',t:'num'}])}</details>`:''}</div>`}).join('')
+    +`<div class="card mk diCopia"><b>Copiar este dia</b><p class="mut" style="margin:0">Repete o cardápio de ${esc(DIAS[dietaDia])} em outro dia (substitui o que estiver lá).</p><div class="row wr" style="gap:8px"><select id="diCopD" aria-label="Copiar para">${DIAS.map((d,i)=>i===dietaDia?'':`<option value="${i}">${d}</option>`).join('')}<option value="uteis">Seg a sex</option><option value="todos">Todos os dias</option></select><button class="btn alt" type="button" data-di="copia">Copiar</button></div></div>`}
+
+/* folha de busca de alimento */
+function diAbre(modo,ref){DT.modo=modo;DT.ref=ref;DT.sel=-1;DT.q='';DT.res=[];const d=$('diDlg');d.showModal();diDesenha();
+  DT.carregando=!window.TACO;taco().then(()=>{DT.carregando=false;diDesenha()}).catch(()=>{DT.carregando=false;toast('Não consegui carregar a tabela. Confira a internet.')})}
+function diDesenha(){const d=$('diDlg');if(!d||!d.open)return;const T=window.TACO,nm=(REFS.find(r=>r[0]===DT.ref)||[0,''])[1];
+  if(DT.sel>=0&&T){const f=T.f[DT.sel],M2=T.m[String(DT.sel)]||[],med=DT.med==='g'?null:M2[+DT.med],qtd=parseFloat(String(DT.qtd).replace(',','.'))||0,g=med?qtd*med[1]:qtd;
+    const v=x=>x*g/100;
+    d.innerHTML=`<form class="diIn" id="diQF"><div class="rapT"><button class="ic" type="button" data-di="volta" aria-label="Voltar">←</button><b>${DT.modo==='extra'?'O que você comeu':'Adicionar ao '+esc(nm)}</b><button class="ic" type="button" data-di="fecha" aria-label="Fechar">✕</button></div>
+      <h3 class="diNome">${esc(f[0])}</h3><p class="mut" style="margin:0">${esc(T.c[f[1]])} · ${f[2]} kcal em 100 g</p>
+      <div class="diQtd"><input id="diQ" inputmode="decimal" value="${esc(DT.qtd)}" aria-label="Quantidade"><select id="diM" aria-label="Medida"><option value="g" ${DT.med==='g'?'selected':''}>gramas</option>${M2.map((m,i)=>`<option value="${i}" ${String(i)===String(DT.med)?'selected':''}>${esc(m[0])} (${String(m[1]).replace('.',',')} g)</option>`).join('')}</select></div>
+      <div class="diRes"><div><b>${diNum(v(f[2]))}</b><span>kcal</span></div><div><b>${diNum(v(f[3]))} g</b><span>proteína</span></div><div><b>${diNum(v(f[4]))} g</b><span>carbo</span></div><div><b>${diNum(v(f[5]))} g</b><span>gordura</span></div></div>
+      ${DT.modo==='extra'?`<div class="seg" role="group" aria-label="Refeição">${REFS.map(([r,n])=>`<button type="button" class="btn alt" data-di="ref" data-v="${r}" aria-pressed="${DT.ref===r}">${n}</button>`).join('')}</div>`:''}
+      <button class="btn acc" ${g>0?'':'disabled'}>Adicionar · ${diNum(v(f[2]))} kcal</button><p class="diFonte">Valores da Tabela TACO (NEPA/UNICAMP). Medidas caseiras: IBGE.</p></form>`;
+    const q=$('diQ'),m=$('diM');q.addEventListener('input',()=>{DT.qtd=q.value;diAtual()});m.addEventListener('change',()=>{DT.med=m.value;DT.qtd=m.value==='g'?'100':'1';diDesenha();setTimeout(()=>$('diQ').select(),20)});
+    $('diQF').addEventListener('submit',diAdiciona);return}
+  d.innerHTML=`<div class="diIn"><div class="rapT"><b>${DT.modo==='extra'?'Registrar o que comi':'Adicionar ao '+esc(nm)}</b><button class="ic" type="button" data-di="fecha" aria-label="Fechar">✕</button></div>
+    <input id="diBQ" placeholder="Buscar alimento: arroz, frango, banana…" autocomplete="off" value="${esc(DT.q)}" aria-label="Buscar alimento">
+    <ul class="diLista" role="listbox" aria-label="Alimentos">${DT.carregando?'<li class="mut">Carregando a tabela de alimentos…</li>':DT.q.length<2?'<li class="mut">Digite pelo menos 2 letras.</li>':DT.res.length?DT.res.map(i=>{const f=T.f[i];return `<li><button type="button" data-di="escolhe" data-i="${i}"><span>${esc(f[0])}</span><small>${f[2]} kcal · ${String(f[3]).replace('.',',')} g prot / 100 g</small></button></li>`}).join(''):'<li class="mut">Nada encontrado. Tente outra palavra (ex.: "pão francês").</li>'}</ul></div>`;
+  const q=$('diBQ');q.addEventListener('input',()=>{DT.q=q.value;DT.res=diBusca(DT.q);const p=q.selectionStart;diDesenha();const n=$('diBQ');n.focus();n.setSelectionRange(p,p)});setTimeout(()=>q.focus(),30)}
+function diAtual(){const T=window.TACO,f=T.f[DT.sel],M2=T.m[String(DT.sel)]||[],med=DT.med==='g'?null:M2[+DT.med],qtd=parseFloat(String(DT.qtd).replace(',','.'))||0,g=med?qtd*med[1]:qtd;
+  const vs=[f[2],f[3],f[4],f[5]].map(x=>x*g/100);document.querySelectorAll('#diDlg .diRes b').forEach((b,i)=>{b.textContent=diNum(vs[i])+(i?' g':'')});
+  const bt=document.querySelector('#diQF .btn.acc');if(bt){bt.disabled=!(g>0);bt.textContent='Adicionar · '+diNum(vs[0])+' kcal'}}
+function diAdiciona(e){e.preventDefault();const T=window.TACO,f=T.f[DT.sel],M2=T.m[String(DT.sel)]||[],med=DT.med==='g'?null:M2[+DT.med],qtd=parseFloat(String(DT.qtd).replace(',','.'))||0,g=med?qtd*med[1]:qtd;if(!(g>0))return;
+  const q=String(qtd).replace('.',','),nmMed=med?med[0].replace(/ \(.*\)/,''):'',plur=t=>t.replace(/^(\S+)/,w=>/s$/.test(w)?w:/[rlz]$/.test(w)?w+'es':w+'s'),rot=med?`${q} ${qtd>1?plur(nmMed):nmMed}`:`${q} g`;
+  const o={alimento:`${f[0]} · ${rot}`,kcal:Math.round(f[2]*g/100),prot:Math.round(f[3]*g/10)/10,carb:Math.round(f[4]*g/10)/10,gord:Math.round(f[5]*g/10)/10,g:Math.round(g),tc:f[1],base:diBase(f[0])};
+  if(DT.modo==='extra'){const k=hoje();D.dex=D.dex||{};D.dex[k]=[...(D.dex[k]||[]),{id:uid(),ref:DT.ref,...o}];save('d');toast('Registrado: '+o.kcal+' kcal')}
+  else{addItem('dietaItens',{dia:dietaDia,ref:DT.ref,...o});toast('Adicionado ao cardápio')}
+  vib(10);DT.sel=-1;DT.q='';DT.res=[];$('diDlg').close();render()}
+function diBase(n){const p=String(n).split(',').map(s=>s.trim());const dois=['Carne','Frango','Peixe','Feijão','Leite','Queijo','Pão','Suco','Biscoito','Bolo','Iogurte','Farinha','Óleo','Arroz'];
+  return dois.includes(p[0])&&p[1]&&!/^(cru|crua|cozid|grelhad|assad|frit|refogad|tipo)/i.test(p[1])?p[0]+' '+p[1]:p[0]}
+function diCatMerc(tc,base){const T=window.TACO;const c=T&&tc!=null?T.c[tc]:'';if(/^Pão/.test(base||''))return 'Padaria';
+  return /Frutas|Verduras/.test(c)?'Frutas e verduras':/Carnes|Pescados/.test(c)?'Carnes e peixes':/Leite|Ovos/.test(c)?'Frios':/Bebidas/.test(c)?'Bebidas':'Dispensa'}
+function diLembretes(on){M.lembretes=M.lembretes||[];const nomes=Object.fromEntries(REFS);
+  for(const [r] of REFS){const id='dieta-'+r,h=M.dietaHoras[r]||'',tem=M.dietaItens.some(x=>x.ref===r);let l=M.lembretes.find(x=>x.id===id);
+    if(!l){if(!on)continue;l={id,texto:'',detalhe:'',hora:'',on:false,uteis:false};M.lembretes.push(l)}
+    l.texto='Hora do '+nomes[r].toLowerCase()+' 🍽️';l.detalhe='Toque para ver o que tem no cardápio';l.hora=h;l.on=!!(on&&h&&tem)}
+  save('m')}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-di]');if(!b)return;const a=b.dataset.di,k=hoje();
+  if(a==='comi'){D.die=D.die||{};D.die[k]={...(D.die[k]||{}),[b.dataset.id]:b.checked};save('d');vib(8);
+    const it=M.dietaItens.filter(x=>+x.dia===trDiSafe());if(it.length&&it.every(x=>D.die[k][x.id]))toast('Cardápio de hoje completo! 👏');render()}
+  else if(a==='tudo'){D.die=D.die||{};const L=M.dietaItens.filter(x=>+x.dia===trDiSafe()&&x.ref===b.dataset.ref);D.die[k]={...(D.die[k]||{}),...Object.fromEntries(L.map(x=>[x.id,true]))};save('d');vib(10);render()}
+  else if(a==='exDel'){D.dex[k]=(D.dex[k]||[]).filter(x=>x.id!==b.dataset.id);save('d');render()}
+  else if(a==='abre'){diAbre(b.dataset.modo,b.dataset.ref)}
+  else if(a==='fecha'){$('diDlg').close()}
+  else if(a==='volta'){DT.sel=-1;diDesenha()}
+  else if(a==='escolhe'){DT.sel=+b.dataset.i;const M2=window.TACO.m[String(DT.sel)]||[];const pr=M2.findIndex(m=>/colher de sopa|unidade|fatia|copo|concha|xícara/.test(m[0]));DT.med=pr>=0?String(pr):'g';DT.qtd=DT.med==='g'?'100':'1';diDesenha();setTimeout(()=>{const q=$('diQ');q&&q.select()},30)}
+  else if(a==='ref'){DT.ref=b.dataset.v;diDesenha()}
+  else if(a==='lemb'){diLembretes(b.checked);toast(b.checked?'Vou lembrar das refeições no horário':'Lembretes das refeições desligados')}
+  else if(a==='copia'){const v=$('diCopD').value,alvo=v==='uteis'?[0,1,2,3,4]:v==='todos'?[0,1,2,3,4,5,6]:[+v];const src=M.dietaItens.filter(x=>+x.dia===dietaDia);
+    if(!src.length){toast('Este dia está vazio');return}const alvos=alvo.filter(i=>i!==dietaDia);
+    if(!confirm(`Copiar o cardápio de ${DIAS[dietaDia]} para ${alvos.map(i=>DIAS[i]).join(', ')}? O que estiver nesses dias será substituído.`))return;
+    M.dietaItens=M.dietaItens.filter(x=>!alvos.includes(+x.dia));alvos.forEach(i=>src.forEach(x=>M.dietaItens.push({...x,id:uid(),dia:i})));save('m');toast('Cardápio copiado');render()}
+  else if(a==='gerar'){await taco().catch(()=>{});const ja=new Set(M.mercado.map(x=>semAc2(x.item)));let n=0;
+    const bases=[...new Map(M.dietaItens.filter(x=>x.alimento).map(x=>{const base=x.base||diBase(String(x.alimento).split(' · ')[0]);return[semAc2(base),{base,tc:x.tc}]})).values()];
+    bases.forEach(({base,tc})=>{if(ja.has(semAc2(base)))return;M.mercado.push({id:uid(),item:base,cat:diCatMerc(tc,base),ok:false});n++});
+    save('m');toast(n?`${n} itens do cardápio foram para a lista`:'Tudo do cardápio já está na lista');render()}
+});
+$('diDlg')&&$('diDlg').addEventListener('click',e=>{if(e.target.id==='diDlg')e.target.close()});
+if(cur()==='dieta')render();
+
+document.addEventListener('change',e=>{if(e.target.id==='dProt'){M.dietaProt=Math.max(0,+e.target.value||0);save('m');render()}
+  else if(e.target.matches&&e.target.matches('[data-a=dHora]')&&(M.lembretes||[]).some(l=>String(l.id).startsWith('dieta-')&&l.on))setTimeout(()=>diLembretes(true),50)});
 var TEDIT=new Set();stAplica(cur());
 document.addEventListener('click',e=>{const b=e.target.closest('[data-deab]');if(!b)return;const id=b.dataset.deab;DEAB.has(id)?DEAB.delete(id):DEAB.add(id);vib(6);render()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-te]');if(!b)return;const i=+b.dataset.te;TEDIT.has(i)?TEDIT.delete(i):TEDIT.add(i);render();
@@ -2500,6 +2614,49 @@ dialog.trFull::backdrop{background:rgba(13,10,24,.6)}
 #tEvoSel{margin-bottom:8px;max-width:100%}
 .trRec{margin:6px 0 0;font-size:13.5px}
 @media(prefers-reduced-motion:reduce){.trOk,.trTrofeu,.trAnel .fg,.trDesc .fg{animation:none!important;transition:none!important}}
+</style>
+<style id="di2027">
+/* ===== Dieta interativa ===== */
+.diTopo{display:flex;gap:16px;align-items:center;padding:18px;border-radius:22px;background:var(--pan);box-shadow:var(--sh1)}
+.diAnel{position:relative;width:clamp(104px,28vw,132px);aspect-ratio:1;flex:none}.diAnel svg{width:100%;height:100%;transform:rotate(-90deg)}
+.diAnel circle{fill:none;stroke-width:11}.diAnel .bg{stroke:var(--tint)}.diAnel .fg{stroke:url(#gPlan);stroke-linecap:round;transition:stroke-dashoffset .7s var(--ease)}
+.diAnelTx{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.diAnelTx b{font-size:clamp(22px,6vw,28px);line-height:1}.diAnelTx span{font-size:12px;color:var(--mut)}
+.diMac{flex:1;min-width:0;display:grid;gap:10px 14px;grid-template-columns:1fr 1fr}.diAgua{grid-column:1/-1}
+.diMac>div{display:grid;gap:3px}.diMac span{font-size:12px;color:var(--mut);font-weight:600}.diMac b{font-size:17px}.diMac small{font-size:12px;color:var(--mut);font-weight:500}
+.diMac .bar{display:block;height:6px}
+.diAgua .btn{min-height:34px;padding:2px 12px;font-size:13px}
+.diVazio{margin-top:14px;display:grid;gap:8px;justify-items:start}
+.diRefs{display:grid;gap:12px;margin-top:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
+.diRef{display:grid;gap:8px;border-radius:18px;box-shadow:var(--sh1);transition:box-shadow .3s}
+.diRef.prox{box-shadow:0 0 0 2px var(--rosa),var(--sh2)}.diRef.feita{opacity:.78}
+.diRh{display:flex;align-items:center;gap:10px}.diRh>div{flex:1;display:grid}.diRh b{font-size:16px}.diRh small{color:var(--mut);font-size:12.5px}
+.diRh em{font-style:normal;color:#fff;background:var(--grad);border-radius:99px;padding:1px 8px;font-weight:700;font-size:11px}
+.diRk{font-weight:700;font-size:14px;white-space:nowrap}.diRh .btn{min-height:34px;padding:2px 12px;font-size:13px}
+.diItens{list-style:none;margin:0;padding:0;display:grid}
+.diItens li{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px}.diItens li:last-child{border:0}
+.diItens li label{display:flex;gap:10px;align-items:center;flex:1;min-width:0;cursor:pointer}.diItens li label input{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--acc)}
+.diItens li small{color:var(--mut);white-space:nowrap;font-size:12.5px}
+.diItens li.ok label span{color:var(--mut);text-decoration:line-through}.diItens li.extra span{flex:1}
+.diItens.edit li span{flex:1;min-width:0}
+.diFora{justify-self:start;border:0;background:none;color:var(--acc-t);font-weight:600;font-size:14px;padding:6px 0;min-height:36px}
+.diFora.solo{margin-top:10px}
+.diLemb{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:14px;border-radius:16px;background:var(--tint);cursor:pointer}
+.diLemb input{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--acc);margin-top:2px}.diLemb span{display:grid;gap:2px}.diLemb small{color:var(--mut);font-size:12.5px}
+.diEd summary{font-size:13px;color:var(--mut);min-height:32px}
+.diCopia select{flex:1;min-width:140px}
+dialog.diSheet{width:min(560px,100%);max-height:88vh}
+.diIn{padding:18px;display:grid;gap:12px}
+#diBQ{min-height:50px;font-size:17px}
+.diLista{list-style:none;margin:0;padding:0;max-height:min(56vh,460px);overflow:auto;display:grid;gap:2px}
+.diLista li.mut{padding:12px 4px}
+.diLista button{width:100%;text-align:left;border:0;background:none;color:inherit;padding:11px 10px;border-radius:12px;display:grid;gap:2px}
+.diLista button:hover,.diLista button:focus-visible{background:var(--tint)}.diLista button span{font-weight:600;font-size:15px}.diLista button small{color:var(--mut);font-size:12.5px}
+.diNome{margin:0;font-size:20px}
+.diQtd{display:flex;gap:8px}.diQtd input{width:4.6em;font-size:22px;font-weight:700;text-align:center;min-height:52px}.diQtd select{flex:1;min-width:0;min-height:52px}
+.diRes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.diRes div{padding:10px 4px;border-radius:14px;background:var(--tint);display:grid;text-align:center}
+.diRes b{font-size:18px}.diRes span{font-size:11.5px;color:var(--mut)}
+.diIn .seg{display:flex;flex-wrap:wrap;gap:6px}.diIn .seg .btn{min-height:36px}
+.diIn .btn.acc{min-height:52px}.diFonte{margin:0;font-size:11.5px;color:var(--mut)}
 </style>
 <style id="subabas2027">
 /* sub-abas */
