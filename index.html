@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-9zQ4ped2PsLymWrbGw+3WPasK0DW6S5aZtFAMCBYcaQ=' 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-Nz1xsXeVnbDZ4l8rcC2h9zOJzK7gzXfvxzo83pCnH2Q=' 'sha256-s5ZzEAnqJg6gw2a4jSY6tks2fhgUYPuZ93ir22Hh2sw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://xwfiqkiorhoioottozil.supabase.co https://image.tmdb.org https://covers.openlibrary.org https://archive.org https://*.archive.org https://books.google.com https://books.googleusercontent.com; connect-src 'self' https://xwfiqkiorhoioottozil.supabase.co wss://xwfiqkiorhoioottozil.supabase.co; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-9zQ4ped2PsLymWrbGw+3WPasK0DW6S5aZtFAMCBYcaQ=' 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-STXJfTVYQPG8SSCCO819XfV+rpzne9v1GZCob0gs4Sk=' 'sha256-s5ZzEAnqJg6gw2a4jSY6tks2fhgUYPuZ93ir22Hh2sw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://xwfiqkiorhoioottozil.supabase.co https://image.tmdb.org https://covers.openlibrary.org https://archive.org https://*.archive.org https://books.google.com https://books.googleusercontent.com; connect-src 'self' https://xwfiqkiorhoioottozil.supabase.co wss://xwfiqkiorhoioottozil.supabase.co; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <title>Planner 2027</title>
 <script>try{if(window.top!==window.self&&/github\.io$/.test(location.hostname))document.documentElement.style.display="none"}catch(e){document.documentElement.style.display="none"}try{if(localStorage.getItem("menuCol")==="1")document.documentElement.classList.add("col");var t=localStorage.getItem("tema");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
@@ -477,7 +477,7 @@ a.tg{color:inherit;text-decoration:underline;text-underline-offset:2px}
 <p class="mut" style="font-size:13px">Dia vazio = gasto variável. Início e fim servem para contas que começam ou terminam (escola, empréstimos).</p>
 <h4 style="margin:10px 0 6px">Rendas fixas</h4><div id="tRendas"></div><button class="btn alt" data-a="tAdd" data-t="rendas" style="margin-top:8px">Adicionar renda</button>
 <h4 style="margin:18px 0 6px">Contas e gastos fixos</h4><div id="tContas"></div><button class="btn alt" data-a="tAdd" data-t="contas" style="margin-top:8px">Adicionar conta</button>
-<label class="row" style="margin-top:14px;font-size:14px">Comissão média esperada (R$)<input type="number" min="0" id="comMed" data-a="comMed" style="width:140px"></label>
+<label class="row" style="margin-top:14px;font-size:14px">Comissão média esperada (R$)<input type="number" step="0.01" min="0" id="comMed" data-a="comMed" style="width:140px"></label>
 </details></div>
 <div class="card sec"><h3>Próximos 12 meses</h3><p class="mut" style="margin-top:-6px;font-size:13px">Saldo previsto com a renda fixa e as contas cadastradas. A coluna de comissão soma a média esperada.</p><div class="scroll"><table class="pj" id="proj12"></table></div></div>
 <div class="card sec"><h3>Lançar entrada ou saída</h3><form class="form" id="lf"><label>Data<input id="lData" type="date" required></label><label>Descrição<input id="lDesc" required></label><label>Valor (R$)<input id="lVal" type="number" min="0" step="0.01" required></label><label>Tipo<select id="lTipo"><option>Entrada</option><option selected>Saída</option></select></label><label>Conta<select id="lConta"><option>Empresa</option><option selected>Pessoal</option></select></label><label>Categoria<input id="lCat" list="cats" placeholder="Ex.: Material"></label><button class="btn acc">Lançar</button></form><datalist id="cats"></datalist></div>
@@ -500,7 +500,7 @@ a.tg{color:inherit;text-decoration:underline;text-underline-offset:2px}
 <p class="mut" style="font-size:13px;margin:0 0 10px">Valores estimados. Quando cada fatura fechar, troque pelo valor real que aparece no app do Banco Pan. Meses em branco contam como zero, e a conta do cartão no orçamento segue esses valores.</p>
 <div class="fat" id="fatG"></div>
 <p class="mut" style="font-size:13px;margin:12px 0 0"><b>Regras:</b> nada novo no cartão, nem para pagar a própria fatura. Quando sobrar dinheiro, antecipe parcelas pelo app do banco: o desconto de juros fica com você. Depois, ajuste o fim do empréstimo em "Editar rendas e contas".</p>
-<details style="margin-top:10px"><summary>Limite e vencimento</summary><div class="form" style="margin-top:8px"><label>Limite (R$)<input id="cartLim" type="number" min="0" data-a="cart" data-f="limite"></label><label>Dia do vencimento<input id="cartVen" type="number" min="1" max="31" data-a="cart" data-f="venc"></label></div><p class="mut" id="cartTxt"></p><div class="bar"><i id="cartB"></i></div></details></div>
+<details style="margin-top:10px"><summary>Limite e vencimento</summary><div class="form" style="margin-top:8px"><label>Limite (R$)<input id="cartLim" type="number" step="0.01" min="0" data-a="cart" data-f="limite"></label><label>Dia do vencimento<input id="cartVen" type="number" min="1" max="31" data-a="cart" data-f="venc"></label></div><p class="mut" id="cartTxt"></p><div class="bar"><i id="cartB"></i></div></details></div>
 </div>
 </div></section>
 
@@ -1019,7 +1019,7 @@ function dashPainel(){
   const d=new Date(),y=d.getFullYear(),antes=y<2027;
   const fat=S.lanc.filter(l=>l.conta==='Empresa'&&l.tipo==='Entrada'&&String(l.data).startsWith('2027')),tot=fat.reduce((a,l)=>a+(+l.valor||0),0);
   // 52 semanas de 2027
-  const w0=pd('2027-01-04'),sem=Array(52).fill(0);fat.forEach(l=>{const i=Math.floor((pd(l.data)-w0)/6048e5);if(i>=0&&i<52)sem[i]+=+l.valor||0});
+  const w0=pd('2027-01-04'),sem=Array(52).fill(0);fat.forEach(l=>{const i=Math.max(0,Math.floor((pd(l.data)-w0)/6048e5));if(i<52)sem[i]+=+l.valor||0});
   let hi=sem.indexOf(Math.max(...sem));if(!sem[hi])hi=antes?0:Math.max(0,Math.min(51,Math.floor((d-w0)/6048e5)));
   const tip=sem[hi]?`${brl(sem[hi])} na semana de ${dm(addDays(w0,hi*7))}`:antes?'Começa em 04/01':'Primeira venda da semana?';
   const pc=Math.round(tot/META*100),diasPara=Math.ceil((pd('2027-01-01')-d)/864e5);
@@ -1132,6 +1132,7 @@ function selMes(){return $('fMesSel').value||ym(baseD())}
 const inConta=l=>fConta==='Todas'||l.conta===fConta;
 function parcInfo(p,mk){const[y,m]=String(p.ini||'').split('-').map(Number);if(!y)return null;const[y2,m2]=mk.split('-').map(Number);const i=(y2-y)*12+(m2-m);const n=Math.max(1,+p.n||1);return{i:i+1,n,val:(+p.total||0)/n,ativa:i>=0&&i<n}}
 function rFin(){
+  orcSync();
   if(!$('fMesSel').value)$('fMesSel').value=ym(baseD());
   if(!$('lData').value)$('lData').value=base();
   if(!$('pIni').value)$('pIni').value=ym(baseD());
@@ -1156,7 +1157,7 @@ function rFin(){
   const nm=Math.max(1,...nx.map(x=>x.v));
   $('proj').innerHTML=S.parcelas.length?'<p class="mut">Parcelas nos próximos 6 meses</p><div class="yr">'+nx.map(x=>`<div><span>${x.l}</span><span class="b2"><i class="s" style="width:${x.v/nm*100}%"></i></span><strong>${esc(brl(x.v))}</strong></div>`).join('')+'</div>':'';
   restP=rest;
-  $('objs').innerHTML=M.objetivos.map(o=>`<div class="card obj"><div class="row"><textarea rows="1" class="g" id="on-${esc(o.id)}" data-a="obj" data-f="nome" data-id="${esc(o.id)}" style="font-weight:700" aria-label="Nome do objetivo">${esc(o.nome)}</textarea><button class="x" data-a="objDel" data-id="${esc(o.id)}" aria-label="Remover objetivo">×</button></div><div class="bar"><i id="ob-${esc(o.id)}"></i></div><div class="mut" id="ot-${esc(o.id)}"></div><div class="form"><label>Valor (R$)<input id="oa-${esc(o.id)}" type="number" min="0" data-a="obj" data-f="alvo" data-id="${esc(o.id)}" value="${+o.alvo||''}"></label><label>Já guardado (R$)<input id="og-${esc(o.id)}" type="number" min="0" data-a="obj" data-f="guardado" data-id="${esc(o.id)}" value="${+o.guardado||''}"></label><label>Prazo<input id="op-${esc(o.id)}" type="month" data-a="obj" data-f="prazo" data-id="${esc(o.id)}" value="${esc(o.prazo)}"></label></div></div>`).join('')||'<p class="mut">Nenhum objetivo ainda.</p>';
+  $('objs').innerHTML=M.objetivos.map(o=>`<div class="card obj"><div class="row"><textarea rows="1" class="g" id="on-${esc(o.id)}" data-a="obj" data-f="nome" data-id="${esc(o.id)}" style="font-weight:700" aria-label="Nome do objetivo">${esc(o.nome)}</textarea><button class="x" data-a="objDel" data-id="${esc(o.id)}" aria-label="Remover objetivo">×</button></div><div class="bar"><i id="ob-${esc(o.id)}"></i></div><div class="mut" id="ot-${esc(o.id)}"></div><div class="form"><label>Valor (R$)<input id="oa-${esc(o.id)}" type="number" step="0.01" min="0" data-a="obj" data-f="alvo" data-id="${esc(o.id)}" value="${+o.alvo||''}"></label><label>Já guardado (R$)<input id="og-${esc(o.id)}" type="number" step="0.01" min="0" data-a="obj" data-f="guardado" data-id="${esc(o.id)}" value="${+o.guardado||''}"></label><label>Prazo<input id="op-${esc(o.id)}" type="month" data-a="obj" data-f="prazo" data-id="${esc(o.id)}" value="${esc(o.prazo)}"></label></div></div>`).join('')||'<p class="mut">Nenhum objetivo ainda.</p>';
   $('ass').innerHTML='<thead><tr><th>Serviço</th><th>Custo (R$)</th><th>Cobrança</th><th>Ativa</th><th></th></tr></thead><tbody>'+M.assinaturas.map(a=>`<tr><td><textarea rows="1" class="g" id="an-${esc(a.id)}" data-a="ass" data-f="nome" data-id="${esc(a.id)}" aria-label="Serviço">${esc(a.nome)}</textarea></td><td><input id="ac-${esc(a.id)}" type="number" min="0" step="0.01" data-a="ass" data-f="custo" data-id="${esc(a.id)}" value="${+a.custo||''}" placeholder="0" aria-label="Custo"></td><td><select id="ay-${esc(a.id)}" data-a="assC" data-id="${esc(a.id)}" aria-label="Cobrança"><option value="mensal" ${a.ciclo!=='anual'?'selected':''}>Mensal</option><option value="anual" ${a.ciclo==='anual'?'selected':''}>Anual</option></select></td><td><input type="checkbox" data-a="assA" data-id="${esc(a.id)}" ${a.ativa?'checked':''} aria-label="Ativa"></td><td><button class="x" data-a="assDel" data-id="${esc(a.id)}" aria-label="Remover assinatura">×</button></td></tr>`).join('')+'</tbody>';
   $('cartLim').value=+M.cartao.limite||'';$('cartVen').value=+M.cartao.venc||'';
   rOrc();rZerar();finTop();dashFin();if(RS)rsBotao();
@@ -1169,6 +1170,17 @@ const valorConta=(c,mk)=>c.cartao&&temFat()?(+M.faturas[mk]||0):(+c.valor||0);
 const contasMes=mk=>(M.contas||[]).filter(c=>ativa(c,mk)&&valorConta(c,mk)>0);
 const despMes=mk=>contasMes(mk).reduce((a,c)=>a+valorConta(c,mk),0);
 const fixaMes=mk=>(M.rendas||[]).filter(r=>ativa(r,mk)).reduce((a,r)=>a+(+r.valor||0),0);
+function saldoMes(mk,conta){const L=S.lanc.filter(l=>String(l.data).startsWith(mk)&&(!conta||l.conta===conta)),o=D.orc[mk]||{r:{},c:{}};
+  const temL=v=>typeof v==='string'&&S.lanc.some(l=>l.id===v);
+  let ent=L.filter(l=>l.tipo==='Entrada').reduce((a,l)=>a+(+l.valor||0),0),sai=L.filter(l=>l.tipo!=='Entrada').reduce((a,l)=>a+(+l.valor||0),0);
+  if(!conta||conta==='Pessoal'){(M.rendas||[]).filter(r=>ativa(r,mk)&&o.r&&o.r[r.id]&&!temL(o.r[r.id])).forEach(r=>ent+=+r.valor||0);
+    contasMes(mk).filter(c=>o.c&&o.c[c.id]&&!temL(o.c[c.id])).forEach(c=>sai+=valorConta(c,mk))}
+  return{ent,sai,saldo:ent-sai}}
+/* o lançamento criado ao marcar uma renda ou conta acompanha o valor dela (ex.: fatura do cartão alterada depois) */
+function orcSync(){for(const mk of Object.keys(D.orc||{})){const o=D.orc[mk];
+  for(const [tipo,L] of [['r',M.rendas||[]],['c',M.contas||[]]])for(const [id,lid] of Object.entries((o&&o[tipo])||{})){if(typeof lid!=='string')continue;
+    const x=L.find(y=>y.id===id),l=S.lanc.find(y=>y.id===lid);if(!x||!l)continue;const v=tipo==='r'?(+x.valor||0):valorConta(x,mk);
+    if(Math.abs((+l.valor||0)-v)>0.004)setField('lanc',lid,'valor',v)}}}
 const diaStr=(mk,d)=>mk+'-'+pad(Math.min(28,Math.max(1,+d||1)));
 function rOrc(){
   const mk=selMes(),o=D.orc[mk]||{r:{},c:{}},R=(M.rendas||[]).filter(r=>ativa(r,mk)),C=contasMes(mk).sort((a,b)=>(+a.dia||99)-(+b.dia||99)),hj=hoje(),atual=mk===hj.slice(0,7);
@@ -1182,9 +1194,9 @@ function rOrc(){
   const pago=C.filter(c=>o.c&&o.c[c.id]).reduce((a,c)=>a+valorConta(c,mk),0),tot=C.reduce((a,c)=>a+valorConta(c,mk),0);
   $('orcDs').textContent=brl(pago)+' de '+brl(tot)+' pagos';
   $('orcD').innerHTML=C.map(c=>{const ok=!!(o.c&&o.c[c.id]),at=atual&&!ok&&+c.dia&&+hj.slice(8)>+c.dia;return `<li class="${ok?'done':''} ${at?'atr':''}"><label><input type="checkbox" data-a="orcC" data-id="${esc(c.id)}" ${ok?'checked':''}><span class="dia">${c.dia?'dia '+esc(c.dia):'variável'}</span><span>${esc(c.nome)}${c.fim?` <span class="mut" style="font-size:12px">· até ${esc(MESES[+c.fim.slice(5)-1])}/${esc(c.fim.slice(2,4))}</span>`:''}</span><span class="val">${esc(brl2(valorConta(c,mk)))}</span></label></li>`}).join('')||'<li class="mut">Cadastre em Editar.</li>';
-  const sF=fixa-tot,sC=fixa+med-tot,sR=rec+cms-pago;
+  const sF=fixa-tot,sC=fixa+med-tot,sR=saldoMes(mk,'Pessoal').saldo;
   const cls=v=>v<0?'neg':'pos';
-  $('orcRes').innerHTML=`<div><span>Saldo previsto só com a renda fixa</span><b class="${cls(sF)}">${esc(brl2(sF))}</b></div><div><span>Com a comissão média de ${esc(brl(med))}</span><b class="${cls(sC)}">${esc(brl2(sC))}</b></div><div><span>Até agora (recebido − pago)</span><b class="${cls(sR)}">${esc(brl2(sR))}</b></div>${sC<0?`<div class="mut" style="font-size:13px;display:block">Faltam ${esc(brl(-sC))} para fechar o mês. Cada windbanner vendido cobre ${esc(brl(120))}: ${Math.ceil(-sC/120)} windbanners fecham a conta.</div>`:''}`;
+  $('orcRes').innerHTML=`<div><span>Saldo previsto só com a renda fixa</span><b class="${cls(sF)}">${esc(brl2(sF))}</b></div><div><span>Com a comissão média de ${esc(brl(med))}</span><b class="${cls(sC)}">${esc(brl2(sC))}</b></div><div><span>Até agora no pessoal (tudo que entrou − tudo que saiu)</span><b class="${cls(sR)}">${esc(brl2(sR))}</b></div>${sC<0?`<div class="mut" style="font-size:13px;display:block">Faltam ${esc(brl(-sC))} para fechar o mês. Cada windbanner vendido cobre ${esc(brl(120))}: ${Math.ceil(-sC/120)} windbanners fecham a conta.</div>`:''}`;
   // projeção 12 meses
   const d0=new Date(),st=d0.getFullYear()<2027?new Date(2027,0,1):new Date(d0.getFullYear(),d0.getMonth(),1);let acF=0,acC=0;
   $('proj12').innerHTML='<thead><tr><th>Mês</th><th>Renda fixa</th><th>Contas</th><th>Saldo</th><th>Com comissão</th></tr></thead><tbody>'+Array.from({length:12},(_,i)=>{const d=new Date(st.getFullYear(),st.getMonth()+i,1),k=ym(d),f=fixaMes(k),dp=despMes(k),s=f-dp,s2=s+med;acF+=s;acC+=s2;return `<tr class="${k===mk?'cur':''}"><td>${MESES[d.getMonth()]}/${String(d.getFullYear()).slice(2)}</td><td>${esc(brl(f))}</td><td>${esc(brl(dp))}</td><td class="${cls(s)}">${esc(brl(s))}</td><td class="${cls(s2)}">${esc(brl(s2))}</td></tr>`}).join('')+`<tr><td><b>12 meses</b></td><td></td><td></td><td class="${cls(acF)}"><b>${esc(brl(acF))}</b></td><td class="${cls(acC)}"><b>${esc(brl(acC))}</b></td></tr></tbody>`;
@@ -1207,8 +1219,9 @@ function dividas(){
   (M.contas||[]).filter(c=>c.cartao||c.cat==='Dívidas').forEach(c=>{
     let meses=[];
     if(c.cartao&&temFat())meses=Object.keys(F).filter(k=>+F[k]>0).sort();
-    else if(c.fim){const s=c.inicio&&c.inicio>b?c.inicio:b;for(let d=pd(s+'-01');ym(d)<=c.fim;d.setMonth(d.getMonth()+1))meses.push(ym(d))}
-    const pago=meses.filter(k=>D.orc[k]&&D.orc[k].c&&D.orc[k].c[c.id]),resta=meses.filter(k=>k>=b&&!pago.includes(k));
+    else if(c.fim){const ini0=b<'2027-01'?b:'2027-01',s=c.inicio&&c.inicio>ini0?c.inicio:ini0;for(let d=pd(s+'-01');ym(d)<=c.fim;d.setMonth(d.getMonth()+1))meses.push(ym(d))}
+    // parcela de mês passado que não foi marcada como paga continua sendo dívida (atrasada)
+    const pago=meses.filter(k=>D.orc[k]&&D.orc[k].c&&D.orc[k].c[c.id]),resta=meses.filter(k=>!pago.includes(k)&&(k>=b||k>='2027-01'));
     const v=k=>valorConta(c,k);
     out.push({c,resta:resta.reduce((a,k)=>a+v(k),0),pago:pago.reduce((a,k)=>a+v(k),0),n:resta.length,fim:meses.length?meses[meses.length-1]:null});
   });
@@ -2312,8 +2325,7 @@ function rsTexto(tipo){const cfg=rsCfg(),inc=cfg.inc,[a,b]=rsPeriodo(tipo),h=hoj
   if(inc.vendas){const V=E.filter(l=>l.cat==='Venda'||l.conta==='Empresa');extra.push(V.length?`🆕 *Vendas novas:* ${V.length} (${V.slice(0,4).map(l=>l.desc||'venda').join(', ')}${V.length>4?'…':''})`:`🆕 *Vendas novas:* nenhuma ${tipo==='dia'?'hoje':'nesta semana'}`)}
   if(inc.dividas){try{const Dv=dividas(),resta=Dv.reduce((s,x)=>s+x.resta,0),pago=Dv.reduce((s,x)=>s+x.pago,0);if(Dv.length)extra.push(resta>0?`💳 *Dívidas:* faltam ${rsVal(resta)}${pago?` (já pagamos ${rsVal(pago)})`:''}`:'💳 *Dívidas:* zeradas! 🎉')}catch(e){}}
   if(extra.length)P.push(extra.join('\n'));
-  if(inc.saldo){const R=(M.rendas||[]).filter(r=>ativa(r,mk)&&o.r&&o.r[r.id]).reduce((s,r)=>s+(+r.valor||0),0);
-    const LM=S.lanc.filter(l=>String(l.data).startsWith(mk)),ent=R+soma(LM.filter(l=>l.tipo==='Entrada')),sai=pagas.reduce((s,c)=>s+valorConta(c,mk),0)+soma(LM.filter(l=>l.tipo!=='Entrada')),sal=ent-sai;
+  if(inc.saldo){const sal=saldoMes(mk).saldo;
     P.push(`📈 *Saldo do mês até agora:* ${sal>=0?'+':'−'}${rsVal(Math.abs(sal))}`)}
   return P.join('\n\n')}
 const rsZap=z=>{let d=String(z||'').replace(/\D/g,'');if(d.length===10||d.length===11)d='55'+d;return d};
