@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-9zQ4ped2PsLymWrbGw+3WPasK0DW6S5aZtFAMCBYcaQ=' 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-dwLlXmYyKqHZLCanMOPLNuJDwrwpMVXsCSKRjTnJXp4=' 'sha256-s5ZzEAnqJg6gw2a4jSY6tks2fhgUYPuZ93ir22Hh2sw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://xwfiqkiorhoioottozil.supabase.co https://image.tmdb.org https://covers.openlibrary.org https://archive.org https://*.archive.org https://books.google.com https://books.googleusercontent.com; connect-src 'self' https://xwfiqkiorhoioottozil.supabase.co wss://xwfiqkiorhoioottozil.supabase.co; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-9zQ4ped2PsLymWrbGw+3WPasK0DW6S5aZtFAMCBYcaQ=' 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-Nz1xsXeVnbDZ4l8rcC2h9zOJzK7gzXfvxzo83pCnH2Q=' 'sha256-s5ZzEAnqJg6gw2a4jSY6tks2fhgUYPuZ93ir22Hh2sw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://xwfiqkiorhoioottozil.supabase.co https://image.tmdb.org https://covers.openlibrary.org https://archive.org https://*.archive.org https://books.google.com https://books.googleusercontent.com; connect-src 'self' https://xwfiqkiorhoioottozil.supabase.co wss://xwfiqkiorhoioottozil.supabase.co; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <title>Planner 2027</title>
 <script>try{if(window.top!==window.self&&/github\.io$/.test(location.hostname))document.documentElement.style.display="none"}catch(e){document.documentElement.style.display="none"}try{if(localStorage.getItem("menuCol")==="1")document.documentElement.classList.add("col");var t=localStorage.getItem("tema");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
@@ -172,7 +172,7 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
 <div class="sf"><button id="sair" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10"/></svg><span>Sair</span></button></div></aside>
 <div id="scrim"></div>
 <header id="top"><button class="ic" id="menuB" aria-label="Abrir menu" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><h1>Planner <b>2027</b></h1><span id="pageT"></span><span id="st">Carregando…</span><button class="ic" id="temaB" type="button" aria-label="Trocar tema"></button></header><div id="offBar" role="status" hidden></div>
-<canvas id="fx" aria-hidden="true"></canvas><button id="fab" type="button" aria-label="Registrar rápido (atalho N)" title="Registrar rápido (N)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><dialog id="rapDlg" class="sheet" aria-label="Registrar rápido"></dialog><dialog id="palDlg" class="pal" aria-label="Busca rápida"></dialog><dialog id="trDlg" class="trFull" aria-label="Modo treino"></dialog><dialog id="diDlg" class="sheet diSheet" aria-label="Buscar alimento"></dialog><dialog id="nfDlg" class="sheet nfSheet" aria-label="Detalhes do título"></dialog><div id="toast" role="status"></div>
+<canvas id="fx" aria-hidden="true"></canvas><button id="fab" type="button" aria-label="Registrar rápido (atalho N)" title="Registrar rápido (N)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><dialog id="rapDlg" class="sheet" aria-label="Registrar rápido"></dialog><dialog id="palDlg" class="pal" aria-label="Busca rápida"></dialog><dialog id="trDlg" class="trFull" aria-label="Modo treino"></dialog><dialog id="diDlg" class="sheet diSheet" aria-label="Buscar alimento"></dialog><dialog id="rsDlg" class="sheet rsSheet" aria-label="Resumo para a esposa"></dialog><dialog id="nfDlg" class="sheet nfSheet" aria-label="Detalhes do título"></dialog><div id="toast" role="status"></div>
 
 <section class="view band" id="v-painel"><div class="wrap">
 <div id="dP"></div>
@@ -1159,7 +1159,7 @@ function rFin(){
   $('objs').innerHTML=M.objetivos.map(o=>`<div class="card obj"><div class="row"><textarea rows="1" class="g" id="on-${esc(o.id)}" data-a="obj" data-f="nome" data-id="${esc(o.id)}" style="font-weight:700" aria-label="Nome do objetivo">${esc(o.nome)}</textarea><button class="x" data-a="objDel" data-id="${esc(o.id)}" aria-label="Remover objetivo">×</button></div><div class="bar"><i id="ob-${esc(o.id)}"></i></div><div class="mut" id="ot-${esc(o.id)}"></div><div class="form"><label>Valor (R$)<input id="oa-${esc(o.id)}" type="number" min="0" data-a="obj" data-f="alvo" data-id="${esc(o.id)}" value="${+o.alvo||''}"></label><label>Já guardado (R$)<input id="og-${esc(o.id)}" type="number" min="0" data-a="obj" data-f="guardado" data-id="${esc(o.id)}" value="${+o.guardado||''}"></label><label>Prazo<input id="op-${esc(o.id)}" type="month" data-a="obj" data-f="prazo" data-id="${esc(o.id)}" value="${esc(o.prazo)}"></label></div></div>`).join('')||'<p class="mut">Nenhum objetivo ainda.</p>';
   $('ass').innerHTML='<thead><tr><th>Serviço</th><th>Custo (R$)</th><th>Cobrança</th><th>Ativa</th><th></th></tr></thead><tbody>'+M.assinaturas.map(a=>`<tr><td><textarea rows="1" class="g" id="an-${esc(a.id)}" data-a="ass" data-f="nome" data-id="${esc(a.id)}" aria-label="Serviço">${esc(a.nome)}</textarea></td><td><input id="ac-${esc(a.id)}" type="number" min="0" step="0.01" data-a="ass" data-f="custo" data-id="${esc(a.id)}" value="${+a.custo||''}" placeholder="0" aria-label="Custo"></td><td><select id="ay-${esc(a.id)}" data-a="assC" data-id="${esc(a.id)}" aria-label="Cobrança"><option value="mensal" ${a.ciclo!=='anual'?'selected':''}>Mensal</option><option value="anual" ${a.ciclo==='anual'?'selected':''}>Anual</option></select></td><td><input type="checkbox" data-a="assA" data-id="${esc(a.id)}" ${a.ativa?'checked':''} aria-label="Ativa"></td><td><button class="x" data-a="assDel" data-id="${esc(a.id)}" aria-label="Remover assinatura">×</button></td></tr>`).join('')+'</tbody>';
   $('cartLim').value=+M.cartao.limite||'';$('cartVen').value=+M.cartao.venc||'';
-  rOrc();rZerar();finTop();dashFin();
+  rOrc();rZerar();finTop();dashFin();if(RS)rsBotao();
 }
 
 /* orçamento mensal */
@@ -1828,7 +1828,7 @@ const semAc=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toL
 let PAL={sel:0,itens:[]};
 function palFontes(){const v=[...document.querySelectorAll('#nav a')].map(a=>({t:a.textContent.trim(),s:'Ir para',go:()=>vaiPara(a.getAttribute('href'),()=>{})}));
   const r=RAP.map(x=>({t:'Novo: '+x[0].toLowerCase(),s:'Registrar',go:()=>vaiPara(x[1],x[2])}));
-  const o=[{t:'Aleatório: descobrir filme, documentário ou livro',s:'Estudos',go:()=>vaiPara('#estudos',()=>stVai('estudos','desc',true))},{t:'Adicionar livro ou filme à biblioteca',s:'Estudos',go:()=>vaiPara('#estudos',()=>{stVai('estudos','bib');const q=$('nfQ');q&&q.focus()})},{t:'Trocar tema (claro, escuro ou automático)',s:'Ajuste',go:temaGira},{t:'Fazer cópia de segurança agora',s:'Segurança',go:()=>vaiPara('#seguranca',()=>{const b=document.querySelector('[data-sg="bkNow"]');b&&b.click()})},
+  const o=[{t:'Enviar resumo para a esposa',s:'Finanças',go:()=>vaiPara('#financas',()=>{stVai('financas','resumo');rsAbre(new Date().getDay()===0?'semana':'dia')})},{t:'Aleatório: descobrir filme, documentário ou livro',s:'Estudos',go:()=>vaiPara('#estudos',()=>stVai('estudos','desc',true))},{t:'Adicionar livro ou filme à biblioteca',s:'Estudos',go:()=>vaiPara('#estudos',()=>{stVai('estudos','bib');const q=$('nfQ');q&&q.focus()})},{t:'Trocar tema (claro, escuro ou automático)',s:'Ajuste',go:temaGira},{t:'Fazer cópia de segurança agora',s:'Segurança',go:()=>vaiPara('#seguranca',()=>{const b=document.querySelector('[data-sg="bkNow"]');b&&b.click()})},
     {t:'Baixar meus dados (arquivo)',s:'Segurança',go:()=>{baixa('planner-2027-'+hoje()+'.json',{app:'Planner 2027',em:new Date().toISOString(),docs:db.tudo()})}}];
   const cl=(S.clientes||[]).map(c=>({t:c.nome||'',s:'Cliente',go:()=>vaiPara('#clientes',()=>{})})).filter(x=>x.t);
   return[...r,...v,...o,...cl]}
@@ -2290,6 +2290,72 @@ if(cur()==='dieta')render();
 
 document.addEventListener('change',e=>{if(e.target.id==='dProt'){M.dietaProt=Math.max(0,+e.target.value||0);save('m');render()}
   else if(e.target.matches&&e.target.matches('[data-a=dHora]')&&(M.lembretes||[]).some(l=>String(l.id).startsWith('dieta-')&&l.on))setTimeout(()=>diLembretes(true),50)});
+
+/* ---------- Resumo para a esposa (WhatsApp) ---------- */
+var RS={tipo:'dia',editado:false};
+const RSINC=[['mov','Entradas e saídas'],['contas','Contas do mês'],['vendas','Vendas novas'],['dividas','Dívidas'],['saldo','Saldo do mês']];
+function rsCfg(){M.resumo=M.resumo||{};const r=M.resumo;r.inc=r.inc||{mov:true,contas:true,vendas:true,dividas:true,saldo:true};r.zap=r.zap||'';r.horaDia=r.horaDia||'21:00';r.horaSem=r.horaSem||'20:00';return r}
+const rsVal=n=>Math.abs(n%1)>0.004?brl2(n):brl(n);
+const rsD=k=>k.slice(8,10)+'/'+k.slice(5,7);
+function rsPeriodo(tipo){const h=hoje();if(tipo==='dia')return[h,h];const d=new Date(h+'T12:00');d.setDate(d.getDate()-((d.getDay()+6)%7));const a=ymd(d);d.setDate(d.getDate()+6);return[a,ymd(d)]}
+function rsTexto(tipo){const cfg=rsCfg(),inc=cfg.inc,[a,b]=rsPeriodo(tipo),h=hoje();
+  const L=S.lanc.filter(l=>l.data>=a&&l.data<=b),E=L.filter(l=>l.tipo==='Entrada'),Sd=L.filter(l=>l.tipo!=='Entrada');
+  const soma=X=>X.reduce((s,l)=>s+(+l.valor||0),0),lista=X=>{const O=[...X].sort((x,y)=>(+y.valor||0)-(+x.valor||0));return O.slice(0,5).map(l=>`• ${l.desc||l.cat||'Sem descrição'} · ${rsVal(+l.valor||0)}`).join('\n')+(O.length>5?`\n• +${O.length-5} outros`:'')};
+  const dSem=['dom','seg','ter','qua','qui','sex','sáb'][new Date(h+'T12:00').getDay()];
+  const tit=tipo==='dia'?`📊 *Resumo de hoje · ${dSem} ${rsD(h)}*`:`📊 *Resumo da semana · ${rsD(a)} a ${rsD(b)}*`;
+  const P=[tit];
+  if(inc.mov){P.push(E.length?`💰 *Entrou:* ${rsVal(soma(E))}\n${lista(E)}`:`💰 *Entrou:* nada ${tipo==='dia'?'hoje':'nesta semana'}`);
+    P.push(Sd.length?`💸 *Saiu:* ${rsVal(soma(Sd))}\n${lista(Sd)}`:`💸 *Saiu:* nada ${tipo==='dia'?'hoje':'nesta semana'}`)}
+  const mk=h.slice(0,7),o=D.orc[mk]||{r:{},c:{}},C=contasMes(mk),pagas=C.filter(c=>o.c&&o.c[c.id]);
+  const extra=[];
+  if(inc.contas&&C.length)extra.push(`✅ *Contas pagas:* ${pagas.length} de ${C.length} do mês (${rsVal(pagas.reduce((s,c)=>s+valorConta(c,mk),0))} de ${rsVal(C.reduce((s,c)=>s+valorConta(c,mk),0))})`);
+  if(inc.vendas){const V=E.filter(l=>l.cat==='Venda'||l.conta==='Empresa');extra.push(V.length?`🆕 *Vendas novas:* ${V.length} (${V.slice(0,4).map(l=>l.desc||'venda').join(', ')}${V.length>4?'…':''})`:`🆕 *Vendas novas:* nenhuma ${tipo==='dia'?'hoje':'nesta semana'}`)}
+  if(inc.dividas){try{const Dv=dividas(),resta=Dv.reduce((s,x)=>s+x.resta,0),pago=Dv.reduce((s,x)=>s+x.pago,0);if(Dv.length)extra.push(resta>0?`💳 *Dívidas:* faltam ${rsVal(resta)}${pago?` (já pagamos ${rsVal(pago)})`:''}`:'💳 *Dívidas:* zeradas! 🎉')}catch(e){}}
+  if(extra.length)P.push(extra.join('\n'));
+  if(inc.saldo){const R=(M.rendas||[]).filter(r=>ativa(r,mk)&&o.r&&o.r[r.id]).reduce((s,r)=>s+(+r.valor||0),0);
+    const LM=S.lanc.filter(l=>String(l.data).startsWith(mk)),ent=R+soma(LM.filter(l=>l.tipo==='Entrada')),sai=pagas.reduce((s,c)=>s+valorConta(c,mk),0)+soma(LM.filter(l=>l.tipo!=='Entrada')),sal=ent-sai;
+    P.push(`📈 *Saldo do mês até agora:* ${sal>=0?'+':'−'}${rsVal(Math.abs(sal))}`)}
+  return P.join('\n\n')}
+const rsZap=z=>{let d=String(z||'').replace(/\D/g,'');if(d.length===10||d.length===11)d='55'+d;return d};
+function rsAbre(tipo){const d=$('rsDlg');if(!d)return;RS.tipo=tipo||RS.tipo;RS.editado=false;if(!d.open)d.showModal();rsDesenha()}
+function rsDesenha(){const d=$('rsDlg');if(!d||!d.open)return;const cfg=rsCfg(),txt=rsTexto(RS.tipo),L=M.lembretes||[];
+  const lD=L.find(l=>l.id==='resumo-dia'),lS=L.find(l=>l.id==='resumo-semana');
+  d.innerHTML=`<div class="rsIn"><div class="rapT"><b>Resumo para a esposa</b><button class="ic" type="button" data-rs="fecha" aria-label="Fechar">✕</button></div>
+    <div class="seg" role="group" aria-label="Período">${[['dia','Hoje'],['semana','Semana']].map(([k,n])=>`<button type="button" class="btn alt" data-rs="tipo" data-v="${k}" aria-pressed="${RS.tipo===k}">${n}</button>`).join('')}</div>
+    <div class="rsInc" role="group" aria-label="O que entra no resumo">${RSINC.map(([k,n])=>`<label class="rsChip"><input type="checkbox" data-rs-inc="${k}" ${cfg.inc[k]?'checked':''}><span>${n}</span></label>`).join('')}</div>
+    <label class="rsLb">Mensagem <small>(pode editar antes de enviar)</small><textarea id="rsTxt" rows="12">${esc(txt)}</textarea></label>
+    <label class="rsLb">WhatsApp dela<input id="rsZap" inputmode="tel" value="${esc(cfg.zap)}" autocomplete="off"></label>
+    <div class="row wr" style="gap:8px"><a class="btn acc rsEnv" id="rsEnv" href="#" target="_blank" rel="noopener noreferrer">📲 Enviar no WhatsApp</a><button class="btn alt" type="button" data-rs="copia">Copiar texto</button></div>
+    <details class="rsLemb"><summary>Lembretes para mandar o resumo</summary>
+      <label class="rsL"><input type="checkbox" data-rs-lemb="dia" ${lD&&lD.on?'checked':''}><span>Todo dia às</span><input type="time" data-rs-hora="dia" value="${esc(cfg.horaDia)}" aria-label="Horário do lembrete diário"></label>
+      <label class="rsL"><input type="checkbox" data-rs-lemb="semana" ${lS&&lS.on?'checked':''}><span>Domingo às</span><input type="time" data-rs-hora="semana" value="${esc(cfg.horaSem)}" aria-label="Horário do lembrete semanal"></label>
+      <small class="mut">O lembrete chega no seu celular e abre esta tela pronta. Precisa dos lembretes ativados na aba Hoje.</small></details></div>`;
+  rsLink();$('rsTxt').addEventListener('input',()=>{RS.editado=true;rsLink()});$('rsZap').addEventListener('input',rsLink);
+  $('rsZap').addEventListener('change',()=>{cfg.zap=rsZap($('rsZap').value);save('m')})}
+function rsLink(){const a=$('rsEnv'),z=rsZap($('rsZap').value),t=$('rsTxt').value;if(!a)return;const ok=z.length>=12&&t.trim();
+  a.href=ok?`https://wa.me/${z}?text=${encodeURIComponent(t)}`:'#';a.classList.toggle('off',!ok)}
+function rsLembretes(){const cfg=rsCfg();M.lembretes=M.lembretes||[];
+  const up=(id,on,hora,extra)=>{let l=M.lembretes.find(x=>x.id===id);if(!l){if(!on)return;l={id};M.lembretes.push(l)}Object.assign(l,{texto:'Resumo para a esposa 📲',detalhe:extra.detalhe,hora,on:!!on,uteis:false,url:extra.url},extra.dias?{dias:extra.dias}:{})};
+  const q=s=>document.querySelector(s);
+  up('resumo-dia',q('[data-rs-lemb=dia]')?.checked,cfg.horaDia,{detalhe:'Toque para mandar o resumo de hoje',url:'/#resumo-dia'});
+  up('resumo-semana',q('[data-rs-lemb=semana]')?.checked,cfg.horaSem,{detalhe:'Toque para mandar o resumo da semana',url:'/#resumo-semana',dias:[0]});save('m')}
+function rsBotao(){const ac=document.querySelector('#dF .dacts');if(!ac||ac.querySelector('[data-rs=abre]'))return;
+  const b=document.createElement('button');b.type='button';b.className='btn alt';b.dataset.rs='abre';b.innerHTML='📲 Resumo';b.title='Mandar o resumo para a esposa';ac.append(b)}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-rs]');if(!b)return;const a=b.dataset.rs;
+  if(a==='abre'){vib(8);rsAbre(new Date().getDay()===0?'semana':'dia')}
+  else if(a==='fecha'){$('rsDlg').close()}
+  else if(a==='tipo'){RS.tipo=b.dataset.v;rsDesenha()}
+  else if(a==='copia'){try{await navigator.clipboard.writeText($('rsTxt').value);toast('Texto copiado')}catch(x){toast('Não deu para copiar')}}});
+document.addEventListener('click',e=>{const a=e.target.closest('#rsEnv');if(!a)return;if(a.classList.contains('off')){e.preventDefault();toast('Confira o número e a mensagem');return}
+  const cfg=rsCfg();cfg.zap=rsZap($('rsZap').value);cfg.ultimo={[RS.tipo]:hoje(),...(cfg.ultimo||{}),[RS.tipo]:hoje()};save('m');vib(10)});
+document.addEventListener('change',e=>{const t=e.target;if(!t.closest||!t.closest('#rsDlg'))return;const cfg=rsCfg();
+  if(t.dataset.rsInc){cfg.inc[t.dataset.rsInc]=t.checked;save('m');if(!RS.editado||confirm('Atualizar a mensagem? Suas edições no texto serão trocadas.')){RS.editado=false;$('rsTxt').value=rsTexto(RS.tipo);rsLink()}}
+  else if(t.dataset.rsHora){if(t.dataset.rsHora==='dia')cfg.horaDia=t.value;else cfg.horaSem=t.value;rsLembretes()}
+  else if(t.dataset.rsLemb){rsLembretes();toast(t.checked?'Lembrete ligado':'Lembrete desligado')}});
+$('rsDlg')&&$('rsDlg').addEventListener('click',e=>{if(e.target.id==='rsDlg')e.target.close()});
+function rsRota(){const m=/^#resumo-(dia|semana)$/.exec(location.hash);if(!m)return false;history.replaceState(null,'','#financas');try{sessionStorage.setItem('st:financas','resumo')}catch(x){}route();setTimeout(()=>rsAbre(m[1]),300);return true}
+addEventListener('hashchange',rsRota);rsRota();
+if(cur()==='financas')rsBotao();
 var TEDIT=new Set();stAplica(cur());
 document.addEventListener('click',e=>{const b=e.target.closest('[data-deab]');if(!b)return;const id=b.dataset.deab;DEAB.has(id)?DEAB.delete(id):DEAB.add(id);vib(6);render()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-te]');if(!b)return;const i=+b.dataset.te;TEDIT.has(i)?TEDIT.delete(i):TEDIT.add(i);render();
@@ -2669,6 +2735,20 @@ dialog.diSheet{width:min(560px,100%);max-height:88vh}
 .diRes b{font-size:18px}.diRes span{font-size:11.5px;color:var(--mut)}
 .diIn .seg{display:flex;flex-wrap:wrap;gap:6px}.diIn .seg .btn{min-height:36px}
 .diIn .btn.acc{min-height:52px}.diFonte{margin:0;font-size:11.5px;color:var(--mut)}
+</style>
+<style id="rs2027">
+dialog.rsSheet{width:min(560px,100%);max-height:92vh;overflow:auto}
+.rsIn{padding:18px;display:grid;gap:12px}
+.rsIn .seg{display:flex;gap:6px}.rsIn .seg .btn{min-height:38px;flex:1}
+.rsInc{display:flex;flex-wrap:wrap;gap:6px}
+.rsChip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;border:1px solid var(--line);font-size:13.5px;font-weight:600;cursor:pointer}
+.rsChip input{width:16px;height:16px;min-height:0;accent-color:var(--acc)}.rsChip:has(input:checked){background:var(--tint);border-color:transparent;color:var(--acc-t)}
+.rsLb{display:grid;gap:6px;font-size:13px;font-weight:700;color:var(--mut)}.rsLb small{font-weight:500}
+#rsTxt{font-size:14.5px;line-height:1.5;font-family:inherit;min-height:220px;color:var(--ink);background:var(--bg);border-radius:14px}
+#rsZap{font-size:16px;color:var(--ink)}
+.rsEnv{flex:1;justify-content:center;min-height:52px;font-size:16px;background:#1FAF5A!important;color:#fff!important;border:0}.rsEnv.off{opacity:.5}
+.rsLemb summary{font-size:14px;font-weight:600;min-height:36px}
+.rsL{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:14.5px}.rsL input[type=checkbox]{width:20px;height:20px;min-height:0;accent-color:var(--acc)}.rsL input[type=time]{width:120px}
 </style>
 <style id="subabas2027">
 /* sub-abas */
