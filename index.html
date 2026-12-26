@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-9zQ4ped2PsLymWrbGw+3WPasK0DW6S5aZtFAMCBYcaQ=' 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-pzM9iYueNKO2qx6uVw8Lgt2lcKwNBaNzDu/XBE3U/+g=' 'sha256-s5ZzEAnqJg6gw2a4jSY6tks2fhgUYPuZ93ir22Hh2sw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://xwfiqkiorhoioottozil.supabase.co https://image.tmdb.org https://covers.openlibrary.org https://archive.org https://*.archive.org https://books.google.com https://books.googleusercontent.com; connect-src 'self' https://xwfiqkiorhoioottozil.supabase.co wss://xwfiqkiorhoioottozil.supabase.co; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-9zQ4ped2PsLymWrbGw+3WPasK0DW6S5aZtFAMCBYcaQ=' 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-mEoReuwMa+uJhaKTtcA/UbtVQPMFxY5iuzzm+mEyCs0=' 'sha256-s5ZzEAnqJg6gw2a4jSY6tks2fhgUYPuZ93ir22Hh2sw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://xwfiqkiorhoioottozil.supabase.co https://image.tmdb.org https://covers.openlibrary.org https://archive.org https://*.archive.org https://books.google.com https://books.googleusercontent.com; connect-src 'self' https://xwfiqkiorhoioottozil.supabase.co wss://xwfiqkiorhoioottozil.supabase.co; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <title>Planner 2027</title>
 <script>try{if(window.top!==window.self&&/github\.io$/.test(location.hostname))document.documentElement.style.display="none"}catch(e){document.documentElement.style.display="none"}try{if(localStorage.getItem("menuCol")==="1")document.documentElement.classList.add("col");var t=localStorage.getItem("tema");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
@@ -366,7 +366,7 @@ a.tg{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .dmli{margin-top:0;padding-left:20px;display:grid;gap:4px;font-size:15px}
 .dmli.ok li::marker{color:#1aa760}.dmli.at li::marker{color:#e0a100}.dmli.ar li::marker{color:var(--acc)}
 .dmobs{font-size:13px;margin-top:10px}
-.dmed{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:14px}
+.dmed{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:14px}.dmfotos{margin-top:14px;display:grid;gap:6px}.dmfotos .dmt{margin:0}.dmfg{display:flex;flex-wrap:wrap;gap:8px}.dmfg figure{position:relative;margin:0;width:84px;height:84px;border-radius:12px;overflow:hidden;background:var(--tint)}.dmfg img{width:100%;height:100%;object-fit:cover}.dmfg .x{position:absolute;right:4px;top:4px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(13,10,24,.65);color:#fff;font-size:15px;line-height:1;cursor:pointer}.dmup{width:84px;height:84px;border-radius:12px;border:1.5px dashed var(--acc-t);color:var(--acc-t);display:grid;place-items:center;text-align:center;font-size:12.5px;font-weight:700;cursor:pointer;padding:6px}.dmup.off{opacity:.6;pointer-events:none}.dmchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:center;font-size:13px}.dmchips .chip2{border:0;cursor:pointer;font:inherit;font-size:12.5px;text-align:left}
 .dmed summary{cursor:pointer;font-weight:700;min-height:32px;display:flex;align-items:center}
 .dmed label{display:grid;gap:4px;font-size:13px;color:var(--mut);margin-top:10px}
 .dmed input,.dmed textarea,.dmed select{color:var(--ink);font-size:15px}
@@ -951,6 +951,19 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-px]'
   else if(a==='funil'&&l){const of=$('pxo-'+l.id).value,wb=of==='Windbanner';const c={id:uid(),nome:l.nome,servico:of,qtd:1,preco:wb?300:0,lucro:wb?120:0,etapa:0,criado:Date.now(),lancado:null,tel:l.tel?.exibe||'',origem:'Google Maps'};S.clientes.push(c);saveDoc('clientes',c,0);toast(`${l.nome} entrou no funil como "${of}".`);render()}});
 
 /* ---------- site de demonstração (gerado a partir do Google) ---------- */
+const DMLAYS=[['cheio','Foto cheia no topo'],['revista','Revista (texto ao lado de foto em arco)'],['vitrine','Vitrine (mosaico de fotos)'],['minimal','Minimalista (letras grandes)'],['cartoes','Cartões (fotos inclinadas)']];
+const dmCaminho=u=>String(u).split('/planner-demos/')[1]||'';
+// bio do Instagram: tira emojis, @ e # soltos, e junta em frases
+function dmBio(t){t=String(t||'').replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{1F1E6}-\u{1F1FF}]/gu,' ').replace(/(^|\s)[@#][\w.]+/g,' ').replace(/https?:\/\/\S+/g,' ');
+  const L=t.split(/\n|\s[•|·]\s|\s{2,}/).map(x=>x.replace(/\s+/g,' ').trim()).filter(x=>x.length>2);
+  return L.map(x=>{x=x.charAt(0).toUpperCase()+x.slice(1);return /[.!?]$/.test(x)?x:x+'.'}).join(' ').slice(0,1200)}
+document.addEventListener('change',async e=>{if(e.target.id!=='dmFotos')return;const c=DM.cur;if(!c||!c.id)return;const fs=[...e.target.files].slice(0,12);if(!fs.length)return;
+  const L=(c.publico.fotosCli||[]).map(dmCaminho);if(L.length+fs.length>12){toast('Cabem até 12 fotos por site.');return}
+  const novos=[];let i=0;for(const f of fs){i++;DM.envia=i+' de '+fs.length;rDm();
+    if(!/^image\/(jpeg|png|webp)$/.test(f.type)){toast('Use foto em JPG, PNG ou WEBP.');continue}
+    try{const g=await shrink(f),ext=g.type==='image/png'?'png':g.type==='image/webp'?'webp':'jpg',nome=SB.user.id+'/'+c.id+'/'+uid()+uid()+'.'+ext;
+      const {error}=await SB.c.storage.from('planner-demos').upload(nome,g,{contentType:g.type||'image/jpeg',upsert:false});if(error)throw error;novos.push(nome)}catch(x){console.error(x);toast('Uma foto não subiu. Confira a internet.')}}
+  DM.envia='';if(novos.length){const r=await pxCall({acao:'salvarDemo',id:c.id,campos:{fotosCli:[...L,...novos]}});if(r.ok){c.publico=r.publico;toast(novos.length+' foto'+(novos.length>1?'s':'')+' no site.')}else toast(r.erro||'Não deu certo.')}rDm()});
 const TEMAS_SITE=[['brasa','Brasa (escuro, comida)'],['rose','Rosé (beleza)'],['menta','Menta (odonto e saúde)'],['azul','Azul (clínicas)'],['neon','Neon (academias)'],['pet','Pet (laranja e verde)'],['oficina','Oficina (escuro e amarelo)'],['atelie','Ateliê (preto e branco)'],['obra','Obra (laranja e azul)'],['estudo','Estudo (roxo)'],['classico','Clássico (azul-marinho)'],['vitrine','Vitrine (vermelho)']];
 let DM={cur:null,lista:null,busy:false};
 function dmDlg(){let d=$('dmDlg');if(!d){d=document.createElement('dialog');d.id='dmDlg';d.className='dmd';document.body.appendChild(d);d.addEventListener('click',e=>{if(e.target===d)dmFecha()})}return d}
@@ -968,14 +981,25 @@ function rDm(){const d=dmDlg(),c=DM.cur;
 <h4>Avaliação da empresa</h4>
 ${li(a.fortes,'ok')?`<p class="dmt">Pontos fortes</p>${li(a.fortes,'ok')}`:''}${li(a.atencao,'at')?`<p class="dmt">Pontos de atenção</p>${li(a.atencao,'at')}`:''}${li(a.argumentos,'ar')?`<p class="dmt">Argumentos para a conversa</p>${li(a.argumentos,'ar')}`:''}
 <p class="mut dmobs">Os serviços do site são sugestões do ramo. Confira com o dono e ajuste abaixo antes de fechar.</p>
+<div class="dmfotos"><p class="dmt">Fotos do cliente <small class="mut">(entram na frente das do Google e das ilustrativas)</small></p>
+<div class="dmfg">${(p.fotosCli||[]).map((u,i)=>`<figure><img src="${esc(u)}" alt="Foto ${i+1} do cliente" loading="lazy"><button type="button" class="x" data-dm="fotoDel" data-i="${i}" aria-label="Tirar a foto ${i+1}">×</button></figure>`).join('')}
+<label class="dmup ${DM.envia?'off':''}"><input type="file" id="dmFotos" accept="image/jpeg,image/png,image/webp" multiple hidden>${DM.envia?'Enviando '+esc(DM.envia)+'…':'＋ Enviar fotos'}</label></div>
+<small class="mut">Até 12 fotos: fachada, ambiente, produtos, equipe. Prints do Instagram do cliente também servem.</small></div>
 <details class="dmed"><summary>Editar o site</summary>
+<div class="dm2"><label>Molde da página<select id="dmLayout">${DMLAYS.map(([k,n])=>`<option value="${k}" ${k===(p.layout||'cheio')?'selected':''}>${esc(n)}</option>`).join('')}</select></label>
+<label>Cores<select id="dmPaleta">${[1,2,3].map(n=>`<option value="${n}" ${n===(+p.paleta||1)?'selected':''}>Opção ${n}${n===1?' (padrão do ramo)':''}</option>`).join('')}</select></label></div>
 <label>Frase de destaque<input id="dmSlogan" value="${esc(p.slogan)}" maxlength="90"></label>
+${(a.slogans||[]).length?`<div class="dmchips" aria-label="Sugestões de frase">${a.slogans.map((x,i)=>`<button type="button" class="chip2" data-dm="slg" data-i="${i}">${esc(x)}</button>`).join('')}</div>`:''}
 <label>Título da seção "Sobre"<input id="dmSub" value="${esc(p.sub)}" maxlength="160"></label>
 <label>Texto "Sobre"<textarea id="dmSobre" maxlength="1200">${esc(p.sobre)}</textarea></label>
+${(a.sobres||[]).length?`<div class="dmchips"><span class="mut">Outras versões:</span>${a.sobres.map((x,i)=>`<button type="button" class="chip2" data-dm="sob" data-i="${i}">Versão ${i+1}</button>`).join('')}</div>`:''}
+<label>Bio ou texto do Instagram do cliente <small class="mut">(cole aqui e transforme no texto "Sobre")</small><textarea id="dmBio" rows="3" placeholder="Ex.: 🇺🇸 Inglês para crianças e adultos 📍 Bela Vista 📲 Matrículas abertas"></textarea></label>
+<div class="dmacts" style="margin-top:-4px"><button type="button" class="btn alt" data-dm="bio">Usar como texto "Sobre"</button></div>
 <label>${esc(p.secao||'Serviços')}, um por linha (Título: descrição)<textarea id="dmSrv">${esc(srv)}</textarea></label>
 <div class="dm2"><label>Visual<select id="dmTema">${TEMAS_SITE.map(([k,n])=>`<option value="${k}" ${k===p.tema?'selected':''}>${esc(n)}</option>`).join('')}</select></label>
 <label>Texto do botão principal<input id="dmCta" value="${esc(p.cta)}" maxlength="40"></label></div>
 <label class="dmck"><input type="checkbox" id="dmDep" ${p.semDepoimentos?'':'checked'}> Mostrar as avaliações do Google</label>
+<label class="dmck"><input type="checkbox" id="dmIlus" ${p.semIlus?'':'checked'}> Completar com fotos ilustrativas quando faltar foto (aparecem marcadas como "foto ilustrativa")</label>
 <label>Seu WhatsApp (aparece no selo "Prévia criada por Wendel")<input id="dmZap" inputmode="tel" value="${esc(M.meuZap||'')}" placeholder="(73) 9 9999-9999"></label>
 <div class="dmacts"><button type="button" class="btn acc" data-dm="salvar">Salvar alterações</button></div></details>
 <div class="dmacts dmfim"><button type="button" class="btn alt" data-dm="refazer">Refazer com dados novos do Google</button><button type="button" class="btn alt" data-dm="apagar">Apagar site</button></div>`}
@@ -993,8 +1017,14 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-dm]'
   else if(a==='salvar'&&c){const z=$('dmZap').value.trim();if(z!==(M.meuZap||'')){M.meuZap=z;save('m')}
     const servicos=$('dmSrv').value.split('\n').map(s=>s.trim()).filter(Boolean).map(s=>{const i=s.indexOf(':');return i>0?{t:s.slice(0,i).trim(),d:s.slice(i+1).trim()}:{t:s,d:''}}).map((s,i)=>({...s,ic:(c.publico.servicos||[])[i]?.ic||['star','sparkles','award','heart','check','chat'][i%6]}));
     b.disabled=true;b.textContent='Salvando…';
-    const r=await pxCall({acao:'salvarDemo',id:c.id,campos:{slogan:$('dmSlogan').value,sub:$('dmSub').value,sobre:$('dmSobre').value,servicos,tema:$('dmTema').value,cta:$('dmCta').value,depoimentos:$('dmDep').checked,zap:z}});
+    const r=await pxCall({acao:'salvarDemo',id:c.id,campos:{slogan:$('dmSlogan').value,sub:$('dmSub').value,sobre:$('dmSobre').value,servicos,tema:$('dmTema').value,cta:$('dmCta').value,depoimentos:$('dmDep').checked,zap:z,
+      layout:$('dmLayout').value,paleta:+$('dmPaleta').value,ilustrativas:$('dmIlus').checked}});
     if(r.ok){c.publico=r.publico;rDm();toast('Site atualizado. Abra o link para ver.')}else{b.disabled=false;b.textContent='Salvar alterações';toast(r.erro||'Não deu certo.')}}
+  else if(a==='slg'&&c){const v=(c.avaliacao?.slogans||[])[+b.dataset.i];if(v){$('dmSlogan').value=v;vib(6)}}
+  else if(a==='sob'&&c){const v=(c.avaliacao?.sobres||[])[+b.dataset.i];if(v){$('dmSobre').value=v;vib(6)}}
+  else if(a==='bio'){const t=dmBio($('dmBio').value);if(!t){toast('Cole a bio ou um texto do Instagram primeiro.');return}$('dmSobre').value=t;toast('Texto "Sobre" preenchido. Confira e salve.')}
+  else if(a==='fotoDel'&&c){const L=[...(c.publico.fotosCli||[])],u=L.splice(+b.dataset.i,1)[0];if(!u)return;
+    const r=await pxCall({acao:'salvarDemo',id:c.id,campos:{fotosCli:L.map(dmCaminho)}});if(r.ok){c.publico=r.publico;rDm();try{await SB.c.storage.from('planner-demos').remove([dmCaminho(u)])}catch(x){}}else toast(r.erro||'Não deu certo.')}
   else if(a==='refazer'&&c){if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Confirmar: buscar de novo no Google';return}
     const placeId=(DM.lista?.lista||[]).find(x=>x.id===c.id)?.placeId;if(!placeId){toast('Abra pelo cartão da empresa para refazer.');return}
     DM.busy=true;DM.busyNome=c.publico.nome;rDm();const r=await pxCall({acao:'criarDemo',placeId,refazer:true,zap:M.meuZap||''});DM.busy=false;DM.cur=r;rDm();if(!r.erro)toast('Site refeito com os dados novos.')}
