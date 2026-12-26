@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-9zQ4ped2PsLymWrbGw+3WPasK0DW6S5aZtFAMCBYcaQ=' 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-/5G1nD/NceqO2+o3NjjNX/o3aQ5cVkdeu7c+sJldXt4=' 'sha256-s5ZzEAnqJg6gw2a4jSY6tks2fhgUYPuZ93ir22Hh2sw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://xwfiqkiorhoioottozil.supabase.co https://image.tmdb.org https://covers.openlibrary.org https://archive.org https://*.archive.org https://books.google.com https://books.googleusercontent.com; connect-src 'self' https://xwfiqkiorhoioottozil.supabase.co wss://xwfiqkiorhoioottozil.supabase.co; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-9zQ4ped2PsLymWrbGw+3WPasK0DW6S5aZtFAMCBYcaQ=' 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-pzM9iYueNKO2qx6uVw8Lgt2lcKwNBaNzDu/XBE3U/+g=' 'sha256-s5ZzEAnqJg6gw2a4jSY6tks2fhgUYPuZ93ir22Hh2sw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://xwfiqkiorhoioottozil.supabase.co https://image.tmdb.org https://covers.openlibrary.org https://archive.org https://*.archive.org https://books.google.com https://books.googleusercontent.com; connect-src 'self' https://xwfiqkiorhoioottozil.supabase.co wss://xwfiqkiorhoioottozil.supabase.co; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <title>Planner 2027</title>
 <script>try{if(window.top!==window.self&&/github\.io$/.test(location.hostname))document.documentElement.style.display="none"}catch(e){document.documentElement.style.display="none"}try{if(localStorage.getItem("menuCol")==="1")document.documentElement.classList.add("col");var t=localStorage.getItem("tema");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
@@ -2535,6 +2535,7 @@ function clExtra(e){const E=e&&e.cal&&clE(e.cal);if(!E)return '';const n=clNv(e.
   return `<small class="clNv">nível ${n}/${E.niveis.length} · ${esc(E.niveis[n-1][0])}${E.cada?' · cada lado':''}</small>`}
 const clUn=e=>{const E=e&&e.cal&&clE(e.cal);return E&&E.un==='s'?' s':''};
 const clVerBtn=e=>e&&e.cal&&clE(e.cal)?`<button type="button" class="clVer" data-cl="ver" data-k="${esc(e.cal)}" aria-label="Como fazer ${esc(e.nome)}">ver</button>`:'';
+const clAnBtn=()=>{const F=clF();if(!F||!F.rmSistema())return '';return F.parado()?`<div class="clAn"><button type="button" class="btn acc" data-cl="anima">▶ Animar os desenhos</button><small>Seu aparelho está com “reduzir movimento” ligado, por isso os desenhos ficam parados. Este botão liga só aqui no app.</small></div>`:`<div class="clAn"><button type="button" class="btn alt" data-cl="anima">⏸ Parar as animações</button></div>`};
 const gloBtn=(k,nome)=>k&&clF()&&clF().GLO[k]?`<button type="button" class="gloQ" data-glo="${k}" aria-label="O que é ${esc(nome||clF().GLO[k].t)}">?</button>`:'';
 
 /* folha única: exercício, termo, teste, guia, receita */
@@ -2542,7 +2543,7 @@ function clAbre(modo,arg){const d=$('fitDlg');if(!d||!clF())return;CL.modo=modo;
 function clFecha(){const d=$('fitDlg');if(d&&d.open)d.close();clearInterval(CL.tk);CL.tk=null;CL.guia=null;try{CL.lock&&CL.lock.release()}catch(e){}CL.lock=null}
 function clDesenha(){const d=$('fitDlg'),F=clF();if(!d||!d.open||!F)return;const topo=t=>`<div class="rapT"><b>${t}</b><button class="ic" type="button" data-cl="fecha" aria-label="Fechar">✕</button></div>`;let h='';
   if(CL.modo==='ex'){const k=CL.arg,E=F.CAL[k];if(!E)return;const n=clNv(k);
-    h=`${topo(esc(E.nome))}<div class="clFig">${F.fig(k,'cfBig')}</div><p class="mut clGr">${esc(E.grupo)}${E.un==='s'?' · conta em segundos':''}${E.cada?' · faça dos dois lados':''}</p>
+    h=`${topo(esc(E.nome))}<div class="clFig">${F.fig(k,'cfBig')}</div>${clAnBtn()}<p class="mut clGr">${esc(E.grupo)}${E.un==='s'?' · conta em segundos':''}${E.cada?' · faça dos dois lados':''}</p>
      <h4>Seu nível ${gloBtn('nivel')}</h4><ol class="clNivs">${E.niveis.map((v,i)=>`<li><button type="button" data-cl="nivel" data-k="${k}" data-n="${i+1}" aria-pressed="${i+1===n}"><b>${i+1}. ${esc(v[0])}</b><span>${esc(v[1])}</span></button></li>`).join('')}</ol>
      <h4>Como fazer</h4><ol class="clPas">${E.passos.map(p=>`<li>${esc(p)}</li>`).join('')}</ol>
      <h4>Erros comuns</h4><ul class="clErr">${E.erros.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>
@@ -2560,7 +2561,7 @@ function clDesenha(){const d=$('fitDlg'),F=clF();if(!d||!d.open||!F)return;const
   else if(CL.modo==='guia'){const g=CL.guia;if(!g)return;const G=F.GUIA[g.t],L=G.L;
     if(g.acabou)h=`${topo(G.t)}<div class="clGfim"><div class="trTrofeu" aria-hidden="true">${g.t==='aq'?'🔥':'🧘'}</div><h3>${esc(G.fim)}</h3>${g.t==='aq'?'<button class="btn acc" type="button" data-cl="treina">▶ Começar o treino</button>':''}<button class="btn alt" type="button" data-cl="fecha">Fechar</button></div>`;
     else{const it=L[g.i],falta=g.pz!=null?g.pz/1000:(g.fim-Date.now())/1000,C=2*Math.PI*54;
-      h=`${topo(G.t+' · '+(g.i+1)+' de '+L.length)}<div class="clGu"><h3>${esc(it[0])}</h3>${it[2]&&F.CAL[it[2]]?`<div class="clFig">${F.fig(it[2],'cfBig')}</div>`:''}<p>${esc(it[3])}</p>
+      h=`${topo(G.t+' · '+(g.i+1)+' de '+L.length)}<div class="clGu"><h3>${esc(it[0])}</h3>${it[2]&&F.CAL[it[2]]?`<div class="clFig">${F.fig(it[2],'cfBig')}</div>${clAnBtn()}`:''}<p>${esc(it[3])}</p>
         <div class="trDesc clGRing" role="timer"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" class="bg"/><circle id="clGC" cx="60" cy="60" r="54" class="fg" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-Math.max(0,falta)/it[1])}"/></svg><div class="trDescTx"><small>${g.pz!=null?'Pausado':'Faltam'}</small><b id="clGT">${trSeg(Math.max(0,falta))}</b></div></div>
         ${L[g.i+1]?`<p class="mut">Depois: ${esc(L[g.i+1][0])}</p>`:'<p class="mut">Último movimento</p>'}
         <div class="row" style="gap:8px;justify-content:center"><button class="btn alt" type="button" data-cl="gAnt" ${g.i?'':'disabled'}>←</button><button class="btn alt" type="button" data-cl="gPausa">${g.pz!=null?'▶ Continuar':'⏸ Pausar'}</button><button class="btn alt" type="button" data-cl="gProx">Pular →</button></div></div>`}}
@@ -2599,7 +2600,7 @@ function clSugere(e,u,E,n){const top=trTopo(e.reps),un=E.un==='s'?' s':'';
 function clDecora(){const d=$('trDlg'),F=clF();if(!d||!d.open||!F)return;
   if(TR.fim){const f=d.querySelector('.trFim');if(f&&!f.querySelector('[data-cl=guia]'))f.querySelector('[data-tr=fecha].btn')?.insertAdjacentHTML('beforebegin','<button class="btn alt" type="button" data-cl="guia" data-v="al">🧘 Alongar agora (5 min)</button>');return}
   const e=trEx()[TR.i],E=e&&e.cal&&F.CAL[e.cal];if(!E)return;const n=clNv(e.cal);
-  const h2=d.querySelector('.trEx h2');h2&&h2.insertAdjacentHTML('afterend',`<div class="clTr">${F.fig(e.cal,'cfTr')}<div class="clTrNv"><b>Nível ${n} de ${E.niveis.length}: ${esc(E.niveis[n-1][0])}</b><span>${esc(E.niveis[n-1][1])}</span><div class="row wr" style="gap:6px"><button type="button" class="btn alt" data-cl="ver" data-k="${e.cal}">Como fazer</button>${n>1?`<button type="button" class="lnk" data-cl="desce" data-k="${e.cal}">Está difícil: voltar um nível</button>`:''}</div></div></div>`);
+  const h2=d.querySelector('.trEx h2');h2&&h2.insertAdjacentHTML('afterend',`<div class="clTr">${F.fig(e.cal,'cfTr')}<div class="clTrNv"><b>Nível ${n} de ${E.niveis.length}: ${esc(E.niveis[n-1][0])}</b><span>${esc(E.niveis[n-1][1])}</span>${clAnBtn()}<div class="row wr" style="gap:6px"><button type="button" class="btn alt" data-cl="ver" data-k="${e.cal}">Como fazer</button>${n>1?`<button type="button" class="lnk" data-cl="desce" data-k="${e.cal}">Está difícil: voltar um nível</button>`:''}</div></div></div>`);
   const alvo=d.querySelector('.trAlvo');if(alvo)alvo.innerHTML=`Meta: <b>${esc(e.series)} séries de ${esc(e.reps)}${E.un==='s'?' segundos':''}</b>${E.cada?' (cada lado)':''}${E.peso?' · kg = peso da mochila':''} ${gloBtn('serie','série')}`;
   const u=trUltima(e),ul=d.querySelector('.trUlt');
   if(ul)ul.textContent=u?`Última vez (${trDm(u.data)}): ${u.sets.map(s=>(+s.r||0)+(E.un==='s'?' s':'')+(E.peso&&trKg(s.kg)?' com '+fmtKg(trKg(s.kg))+' kg':'')).join(' · ')}${u.sets[0].nv&&u.sets[0].nv!==n?' · no nível '+u.sets[0].nv:''}`:'Primeira vez registrando este exercício.';
@@ -2619,7 +2620,7 @@ function rClTeste(){const el=$('tTeste'),F=clF();if(!el||!F)return;const L=M.cal
     <p class="mut">Feito em ${fdate(u.data).replace(/\.$/,'')}. ${dias>=28?'<b>Hora de refazer e ver sua evolução!</b>':'Próximo teste em '+(28-dias)+' dia'+(28-dias===1?'':'s')+'.'}</p><button class="btn ${dias>=28?'acc':'alt'}" type="button" data-cl="teste">${dias>=28?'🧪 Refazer o teste':'Refazer agora'}</button>`}
 function rClCat(){const el=$('tCat'),F=clF();if(!el)return;if(!F){el.innerHTML='<p class="mut">Carregando os exercícios…</p>';return}
   const ks=Object.keys(F.CAL).filter(k=>k!=='polichinelo');
-  el.innerHTML=`<p class="mut" style="margin-top:0">Só com cadeira, sofá, escada, mochila e garrafa. Toque em um para ver como fazer e escolher o nível.</p><div class="clCat">${ks.map(k=>{const E=F.CAL[k];return `<button type="button" class="clCard" data-cl="ver" data-k="${k}">${F.fig(k)}<b>${esc(E.nome)}</b><small>${esc(E.grupo)} · nível ${clNv(k)}/${E.niveis.length}</small></button>`}).join('')}</div>`;F.kick()}
+  el.innerHTML=`<p class="mut" style="margin-top:0">Só com cadeira, sofá, escada, mochila e garrafa. Toque em um para ver como fazer e escolher o nível.</p>${clAnBtn()}<div class="clCat">${ks.map(k=>{const E=F.CAL[k];return `<button type="button" class="clCard" data-cl="ver" data-k="${k}">${F.fig(k)}<b>${esc(E.nome)}</b><small>${esc(E.grupo)} · nível ${clNv(k)}/${E.niveis.length}</small></button>`}).join('')}</div>`;F.kick()}
 /* conquistas */
 const CONQ=[['primeiro','🏁','Primeiro treino','Conclua um exercício no modo treino.'],['t10','🔟','10 treinos','Treine em 10 dias diferentes.'],['t50','💪','50 treinos','Treine em 50 dias diferentes.'],['t100','🏆','100 treinos','Treine em 100 dias diferentes.'],
   ['sem5','📅','Semana completa','Faça os 5 treinos da mesma semana.'],['seq7','🔥','7 dias no plano','Nota do dia de 80% ou mais por 7 dias seguidos.'],['seq30','🌋','30 dias no plano','Nota do dia de 80% ou mais por 30 dias seguidos.'],
@@ -2657,6 +2658,7 @@ document.addEventListener('click',ev=>{const g=ev.target.closest&&ev.target.clos
   const b=ev.target.closest&&ev.target.closest('[data-cl]');if(!b)return;const a=b.dataset.cl,F=clF();if(!F)return;
   if(a==='fecha'){clFecha();render()}
   else if(a==='ver'){clAbre('ex',b.dataset.k)}
+  else if(a==='anima'){F.anima(F.parado());vib(8);clDesenha();trDesenha();render()}
   else if(a==='nivel'){M.calNivel=M.calNivel||{};M.calNivel[b.dataset.k]=+b.dataset.n;save('m');vib(8);clDesenha();trDesenha();render()}
   else if(a==='sobe'||a==='desce'){const k=b.dataset.k,n=clNv(k)+(a==='sobe'?1:-1);M.calNivel=M.calNivel||{};M.calNivel[k]=Math.max(1,Math.min(F.CAL[k].niveis.length,n));save('m');
     if(a==='sobe'){toast('Novo nível: '+F.CAL[k].niveis[clNv(k)-1][0]);try{confetti()}catch(x){}}vib(15);trDesenha();render()}
@@ -3164,6 +3166,7 @@ svg.cfig{display:block;width:100%;height:auto}
 .cfig line{stroke-linecap:round}.cfB line{stroke:var(--acc-t);stroke-width:7}.cfB .tor{stroke-width:10}.cfB circle{fill:var(--acc-t)}
 .cfF line{stroke:var(--acc-t);stroke-width:7;opacity:.4}.fr .cfF line{opacity:1}.cfChao{stroke:var(--line);stroke-width:2}
 .cfPr{stroke:var(--mut);stroke-width:3;fill:none;stroke-linecap:round}.cfPrF{fill:var(--tint);stroke:var(--mut);stroke-width:1.5}
+.cfCap{fill:var(--acc-t);font:700 11px/1 system-ui,sans-serif}.clAn{display:grid;gap:4px;justify-items:start;margin:8px 0}.clAn small{color:var(--mut);font-size:12.5px}.clTrNv .clAn{margin:2px 0}
 .cfMoc{fill:var(--rosa)}.cfGar{fill:#39a0ed}
 .clFig{background:var(--tint);border-radius:18px;padding:6px 4px}.cfBig{max-height:240px}
 .clCat{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
