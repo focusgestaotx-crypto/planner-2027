@@ -302,3 +302,26 @@ html[data-area=config] .n-barra5 .n-ind{display:none}
 @media(max-width:374px){.n-vidro .n-r{letter-spacing:-.02em;gap:3px}}
 @media(max-width:374px){.n-vidro .n-r .n-i{display:none}}
 :root[data-cena=tarde]{--hac:#FFF1F9}
+
+/* falta e sobra */
+:root{--neg:#A80F3C}:root[data-cena=tarde]{--neg:#FFD3E2}:root[data-cena=noite]{--neg:#FF9DB8}
+.n-heroi .n-neg{color:var(--neg)}
+.n-linha.n-tot{margin-top:2px;padding:14px;border:0;border-radius:14px;background:var(--tint)}.n-linha.n-tot b,.n-linha.n-tot .n-num{font-size:18px;font-weight:600}
+.n-linha.n-tot.n-neg{background:light-dark(#FDE8EC,#3A1220)}.n-linha.n-tot.n-neg .n-num,.n-pj2 .n-neg{color:var(--err)}.n-linha.n-tot.n-pos .n-num,.n-pj2 .n-pos{color:var(--ok)}
+.n-nota{font-size:14px;color:var(--mut);margin-top:10px!important;line-height:1.45}.n-aviso2{padding:12px 14px;border-radius:14px;background:var(--tint);color:var(--ink)}
+.n-gasto{margin-top:12px}.n-gasto>summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}
+.n-pj2{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}.n-pj2 th,.n-pj2 td{padding:10px 2px;text-align:right;border-bottom:1px solid var(--line);font-weight:500;white-space:nowrap}.n-pj2 th:first-child{text-align:left}.n-pj2 thead th{font-size:12px;color:var(--mut);white-space:normal;vertical-align:bottom}.n-pj2 td:nth-child(4){font-weight:700}.n-pj2 .n-cur{background:var(--tint)}.n-pj2 tr:last-child>*{border:0}
+.n-linha>.n-num{white-space:nowrap;flex:none}
+.n-fil{margin-bottom:12px}
+html.n-novo #v-financas .dtiles,html.n-novo #v-financas #dFacts>.btn:not([data-rs]),html.n-novo #v-financas #fMesSel,html.n-novo #nCartao .dchip,html.n-novo #nCartao .ft>div:last-child,html.n-novo #nCartao .dnote,html.n-novo #nCartao [data-d=faturas]{display:none}
+html.n-novo #v-financas #dF .dgrid:not(:has(>.dbox)){display:none}html.n-novo #v-financas #dF .dgrid{grid-template-columns:1fr}
+html.n-novo #nConta{margin-bottom:16px}html.n-novo #nCartao,html.n-novo #nAte,html.n-novo #nProj{margin-bottom:16px}
+html.n-novo #v-painel .dhead,html.n-novo #v-painel .dside,html.n-novo #v-painel .dgrid:not(:has(>.dhero)){display:none}html.n-novo #v-painel .dgrid{grid-template-columns:1fr}
+@media(min-width:900px){html.n-novo #nCartao{max-width:460px}}
+.n-gasto>summary,html.n-novo details:not(.dmed)>summary{list-style:none}html.n-novo summary::-webkit-details-marker{display:none}
+html.n-novo summary::after{content:"";flex:none;width:8px;height:8px;margin:-4px 6px 0 auto;border:solid var(--mut);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s cubic-bezier(.23,1,.32,1)}html.n-novo details[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
+html.n-novo #placarC{margin:16px 0}
+@media(prefers-reduced-motion:reduce){html.n-novo summary::after{transition:none}}
+.dtip.dE{transform:translate(-18px,-100%)}.dtip.dE::after{left:18px}.dtip.dD{transform:translate(calc(-100% + 18px),-100%)}.dtip.dD::after{left:calc(100% - 18px)}
+html.n-novo .cpTl li.agora time{color:var(--ink)!important}html.n-novo .cpTl em.ag{color:var(--acc-t)}
+html.n-novo #months{margin-bottom:12px}
