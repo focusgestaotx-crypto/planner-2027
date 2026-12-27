@@ -1,6 +1,6 @@
 // Planner 2027: guarda o app no aparelho (abre sem internet), recebe os lembretes
 // e abre o app ao tocar na notificação.
-const VERSAO = 'planner-2027-v13';
+const VERSAO = 'planner-2027-v14';
 const BASE = ['./', './index.html', './supabase.js', './591.supabase.js', './taco.js', './fit.js', './geist.woff2', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
