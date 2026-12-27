@@ -1,1 +1,67 @@
-{"name":"Planner 2027","short_name":"Planner","start_url":"./#hoje","scope":"./","display":"standalone","background_color":"#f6f4fb","theme_color":"#5400de","lang":"pt-BR","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}
+{
+ "id": "./",
+ "name": "Planner 2027",
+ "short_name": "Planner",
+ "description": "Dia, dinheiro, clientes, treino e estudos num lugar só.",
+ "start_url": "./#hoje",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#0D0A18",
+ "theme_color": "#5400DE",
+ "lang": "pt-BR",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Lançar venda",
+   "url": "./#lancar-venda",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Hoje",
+   "url": "./#hoje",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Treino",
+   "url": "./#treino",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  }
+ ]
+}

@@ -16,8 +16,8 @@ for m in re.finditer(r"<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>", html, re.S):
 csp = "; ".join([
     "default-src 'self'",
     "script-src 'self' " + " ".join(hashes),
-    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-    "font-src 'self' https://fonts.gstatic.com",
+    "style-src 'self' 'unsafe-inline'",
+    "font-src 'self'",
     f"img-src 'self' data: blob: {SUPA} https://image.tmdb.org https://covers.openlibrary.org https://archive.org https://*.archive.org https://books.google.com https://books.googleusercontent.com",
     f"connect-src 'self' {SUPA} wss://xwfiqkiorhoioottozil.supabase.co",
     "worker-src 'self'",
