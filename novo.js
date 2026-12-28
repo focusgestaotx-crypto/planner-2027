@@ -21,7 +21,7 @@ const AB={hoje:[['dia','Dia','hoje','dia'],['habitos','Hábitos','habitos'],['ag
  mente:[['bib','Biblioteca','estudos','bib'],['desc','Descobrir','estudos','desc'],['foco','Foco','estudos','foco'],['sonhos','Sonhos','sonhos'],['lista','Editar','estudos','lista']]};
 const PLANAS=['hoje','financas','clientes','estudos'];
 SUBT.clientes={t:[['funil','Funil'],['buscar','Buscar'],['sites','Sites']],r:[['buscar',/^prosp\b|Prospecção de hoje/],['sites',/^nSites/],['funil',/.*/]]};
-SUBT.financas.r.unshift(['resumo',/^nConta/],['dividas',/^nSimu|^nCartao/],['lancar',/^nAte/],['planejar',/^nProj/]);SUBT.hoje.r.unshift(['dia',/^nDia/],['rotina',/^nRot|Tarefas de cada bloco/]);
+SUBT.financas.r.unshift(['resumo',/^nConta/],['dividas',/^nSimu|^nCartao/],['lancar',/^nAte/],['planejar',/^nProj/]);SUBT.hoje.r.unshift(['dia',/^nDia|^nPv/],['rotina',/^nRot|Tarefas de cada bloco/]);
 const st=v=>SUBT[v]?stCur(v):'',onde=v=>{for(const a of AR)for(const t of AB[a])if(t[2]===v&&(!t[3]||t[3]===st(v)))return[a,t[0]];return['config','']};
 const guardaSt=(v,k)=>{try{sessionStorage.setItem('st:'+v,k)}catch(e){}};
 
@@ -216,7 +216,7 @@ function abreForm(id,foco){const f=$(id);if(!f)return;if(id==='lf')f.querySelect
 /* Hoje */
 {const w=document.querySelector('#v-hoje>.wrap'),g=w.querySelector('.grid'),card=h=>$(h).closest('.card');
  const dia=cria('section',{id:'nDia',class:'n-es'}),ag=cria('section',{class:'card n-es n-agua',id:'nAgua'});
- w.querySelector('.hhead').before(dia);const some=c=>c&&c.classList.add('n-some');some(card('aguaB'));some(card('hpC'));some(card('hTre'));some(card('sups'));g.prepend(ag);
+ w.querySelector('.hhead').before(cria('div',{id:'nPv',class:'n-es'}),dia);g.after(cria('section',{id:'nPvS',class:'card n-es'}));const some=c=>c&&c.classList.add('n-some');some(card('aguaB'));some(card('hpC'));some(card('hTre'));some(card('sups'));g.prepend(ag);
  const rt=cria('section',{class:'card',id:'nRot'},'<h3>Horários da rotina</h3><p class="~mut" style="margin:-4px 0 12px">Escolha o dia para ver os horários dele. Toque em uma linha para mudar o horário, o nome ou os dias.</p><div id="nRotD"></div>'),dr=$('rot').closest('details'),bl=card('blocos');some($('rotEd'));some($('rHora').closest('.ed'));rt.append($('rotEd'));dr.before(rt);some(dr);
  bl.querySelector('h3').textContent='Tarefas de cada bloco';some($('edTarB'));rt.after(bl);bl.classList.add('sec');edTar=true;
  const hb=card('habHoje');hb.id='nHabH';hb.querySelector('h3').textContent='Outros hábitos de hoje'}
@@ -225,7 +225,7 @@ function depoisHoje(){const L=itens(),px=proximo(L),m=agora(),n=L.filter(x=>x.ok
   if(dia._h!==h){const f=document.activeElement,id=f&&dia.contains(f)?[f.dataset.n,f.dataset.id]:null;flip(dia,()=>mudou(dia,h));if(id){const e=dia.querySelector(`[data-n="${id[0]}"][data-id="${id[1]}"]`);e&&e.focus({preventScroll:true})}}
   /* só ficam aqui os hábitos que não estão na lista do dia; os outros são marcados junto com ela */
   const lg=new Set(rotDia().flatMap(r=>habDe(r.item).map(h=>h.id)));let sobrou=0;document.querySelectorAll('#habHoje .hb').forEach(b=>{const t=lg.has(b.dataset.h);b.classList.toggle('n-some',t);if(!t)sobrou++});$('nHabH').classList.toggle('n-some',!sobrou);
-  pintaRot();pintaAgua()}
+  pvLinha();pvSemana();pintaRot();pintaAgua()}
 function copos(n){return `<div class="cb"><h3 style="font-size:18px">Água</h3><b class="num" data-agt>${num(n*.25,2)} L</b></div><div class="copos" role="slider" tabindex="0" aria-label="Água de hoje" aria-valuemin="0" aria-valuemax="12" aria-valuenow="${n}" aria-valuetext="${n*250} ml de 3 litros">${Array.from({length:12},(_,i)=>`<i class="${i<n?'c':''}"></i>`).join('')}</div><p class="mut" style="font-size:14px">Passe o dedo para encher. Meta de 3 litros.</p>`}
 const nAgua=()=>lim(Math.round((+D.agua[hoje()]||0)/.25),0,12);
 function pintaAgua(){const e=$('nAgua');if(e&&!U.arr)mudou(e,P(copos(nAgua())))}
@@ -385,6 +385,30 @@ function cliente(id){folha('Cliente',()=>{const c=find(S.clientes,id);if(!c)retu
   <div class="campos">${f('nome','Nome')}${f('servico','Serviço')}${f('qtd','Quantidade','num')}${f('preco','Preço (R$)','num')}${f('lucro','Lucro por un. (R$)','num')}${f('tel','WhatsApp')}</div><button class="btn lg per t" type="button" data-n="excluiCli" data-id="${esc(id)}">Excluir cliente</button>`},{ao:()=>render()})}
 function diaAg(k){const L=()=>S.eventos.filter(e=>e.data===k).sort((a,b)=>String(a.hora).localeCompare(String(b.hora)));$('eData').value=k;if(!L().length){abreForm('ef');$('nFoT').textContent=maiusc(pd(k).toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}));return}
   folha(maiusc(pd(k).toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})),()=>`<ul class="lista">${L().map(e=>linhaD({id:e.id,tp:'eventos',t:e.titulo||'Compromisso',s:esc(e.tipo||''),ok:e.ok,esq:'Excluir',ie:'x',dep:`<span class="hr num">${esc(e.hora||'')}</span>`})).join('')}</ul><button class="btn lg t" type="button" data-n="form" data-v="ef">${ic('mais')}Novo compromisso</button>`)}
+/* ---------- Palavra viva: uma Palavra por dia, que aprofunda ao longo do dia ----------
+   Tela cheia só na primeira abertura; depois, uma linha no topo. Os textos ficam em palavra.js. */
+const pvK=()=>hoje(),pvDe=k=>window.PALAVRA&&PALAVRA.dias.find(x=>x.id===k),pvD=k=>((D.pal=D.pal||{})[k]=D.pal[k]||{}),pvSup=n=>String(n).replace(/\d/g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]);
+const pvTx=x=>x.texto.length<2?esc(x.texto[0][1]):x.texto.map(([n,t])=>`<sup>${n}</sup>${esc(t)}`).join(' ');
+const pvP=(t,b)=>b?`<section class="pvS"><h3>${t}</h3><p>${esc(b)}</p></section>`:'';
+const pvCred='<p class="pvC">Texto bíblico: Bíblia Livre, de Diego Santos, Mario Sérgio e Marco Teles, fev. 2018, licença CC BY 4.0. Explicações escritas com ajuda de inteligência artificial.</p>';
+const pvNoite=()=>{const h=new Date().getHours();return h>=18||h<4};
+const pvF=x=>x.filhos?`<section class="pvS pvN"><h3>Com os filhos</h3><p>${esc(x.filhos.h)}</p><p><b>Pergunte:</b> ${esc(x.filhos.p)}</p><p><b>Façam juntos:</b> ${esc(x.filhos.f)}</p></section>`:'';
+function pvCorpo(x,k){const d=(D.pal||{})[k]||{},n=pvNoite()&&k===pvK();return `<div class="pvV"><p>${pvTx(x)}</p><small>${esc(x.ref)}</small></div>${n?pvF(x):''}${pvP('O cenário',x.cena)}${pvP('O que o texto diz',x.sentido)}${pvP('Cuidado com o atalho',x.atalho)}<section class="pvS pvH"><h3>Viva hoje</h3><p>${esc(x.viva)}</p></section>${n?'':pvF(x)}${pvP('Oração',x.ore)}
+ <label class="campo">${x.pense?esc(x.pense):'O que ficou para você?'}<textarea rows="3" data-pv="nota" data-k2="${k}" placeholder="Escreva uma linha, se quiser">${esc(d.n||'')}</textarea></label><p class="mut" style="font-size:14px">Para ir mais fundo, leia ${esc(x.leia)}.</p><button class="btn lg t" type="button" data-n="pvOk" data-k2="${k}">${d.ok?'Fechar':'Guardei no coração'}</button>${pvCred}`}
+function pvAbre(k,x){x=x||pvDe(k);if(!x)return;folha(x.t,()=>pvCorpo(x,k),{fixa:true,ao:()=>render()})}
+function pvMomento(id){const x=window.PALAVRA&&PALAVRA.mom[id];if(!x)return;folha(x.t,()=>`<div class="pvV"><p>${pvTx(x)}</p><small>${esc(x.ref)}</small></div>${pvP('O que o texto diz',x.sentido)}<section class="pvS pvH"><h3>Viva hoje</h3><p>${esc(x.viva)}</p></section>${pvP('Oração',x.ore)}<button class="btn lg t" type="button" data-n="fecha">Amém</button>${pvCred}`,{fixa:true})}
+/* a linha do topo e a primeira abertura do dia */
+function pvLinha(){const x=pvDe(pvK()),e=$('nPv');if(!e)return;e.classList.toggle('n-some',!x);if(!x)return;const f=x.texto.map(t=>t[1]).join(' ');mudou(e,P(`<button type="button" class="pvL t" data-n="pvVer"><span><small>${pvNoite()?'Palavra de hoje, com os filhos':'Palavra de hoje'} · ${esc(x.ref)}</small><b>${esc(x.t)}</b></span>${(D.pal||{})[pvK()]&&D.pal[pvK()].ok?ic('ok'):ic('dir')}</button>`))}
+function pvTela(){const k=pvK(),x=pvDe(k);if(!x||!okD||!okM||dl.open)return;let ja=null;try{ja=localStorage.getItem('n-pv')}catch(e){}if(ja===k||((D.pal||{})[k]||{}).ok)return;try{localStorage.setItem('n-pv',k)}catch(e){}
+  const t=cria('div',{id:'nPvT',class:'n-pvT',role:'dialog','aria-modal':'true','aria-labelledby':'nPvH'});const d=new Date();t.innerHTML=P(`<div class="pvI"><p class="pvO">${esc(maiusc(d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})))}</p><h2 id="nPvH">${esc(x.t)}</h2><blockquote>${pvTx(x)}<cite>${esc(x.ref)}</cite></blockquote><button class="btn lg t" type="button" data-pv="ler">Entender esta Palavra</button><button class="pvD t" type="button" data-pv="depois">Ler depois</button></div>`);
+  document.body.append(t);document.documentElement.classList.add('n-pvA');const app=[...document.body.children].filter(e=>e!==t&&!e.inert);app.forEach(e=>e.inert=true);t.tabIndex=-1;t.focus({preventScroll:true});
+  const sai=f=>{app.forEach(e=>e.inert=false);document.documentElement.classList.remove('n-pvA');t.classList.add('n-sai');setTimeout(()=>t.remove(),RM.matches?0:260);f&&pvAbre(k)};
+  t.addEventListener('click',e=>{const b=e.target.closest('[data-pv]');b&&sai(b.dataset.pv==='ler')});t.addEventListener('keydown',e=>{if(e.key==='Escape')sai()})}
+addEventListener('palavra',()=>{pvLinha();pvSemana();setTimeout(pvTela,300)});document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(pvTela,700)});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.pv==='nota'){pvD(t.dataset.k2).n=t.value.trim();save('d')}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a=humor]');if(!b)return;const id={Cansado:'cansado',Mal:'mal'}[b.dataset.v];id&&setTimeout(()=>!dl.open&&pvMomento(id),350)});
+/* domingo: a semana guardada */
+function pvSemana(){const e=$('nPvS');if(!e)return;const L=(window.PALAVRA?PALAVRA.dias:[]).filter(x=>x.id<=pvK()).slice(-14).reverse();e.classList.toggle('n-some',!L.length);if(L.length)mudou(e,P(`<h3>Palavras guardadas</h3><ul class="rotL">${L.map(x=>{const d=(D.pal||{})[x.id]||{};return `<li><button type="button" class="t" data-n="pvVer" data-k2="${x.id}"><time class="num">${dm(pd(x.id))}</time><span><b>${esc(x.t)}</b><small>${esc(d.n||x.ref)}</small></span>${ic(d.ok?'ok':'dir')}</button></li>`}).join('')}</ul>`))}
 /* ---------- Mais perto: o que cada entrada muda no mês, na meta e no sonho ----------
    "Caminho" = quanto ainda precisa entrar, além do previsto até dezembro, para os objetivos saírem.
    Só anda com dinheiro que não estava na previsão: comissão até a média e renda fixa já estavam contadas. */
@@ -402,6 +426,7 @@ function pertoL(){const pt=U.pt,l=pt&&find(S.lanc,pt.id);if(!l)return '';const m
   let h=`<p class="ptV num">+ ${brl2(l.valor)}</p><p class="mut" style="margin-top:-8px">${esc(l.desc)}${cu?` · custo de ${brl2(cu)}`:''}</p>`;
   if(o)h+=`<div class="ptC ${so?'':'sf'}">${so?`<img data-foto="${esc(so.foto)}" alt="">`:''}<div><b>${esc(o.nome)}</b><div class="ptB" role="img" aria-label="Caminho: de ${num(r0.pc*100)}% para ${num(r1.pc*100)}%"><i style="width:${r1.pc*100}%"></i><i class="a" style="width:${Math.min(r0.pc,r1.pc)*100}%"></i></div><span class="num">${an>0&&num(r0.pc*100)!==num(r1.pc*100)?`${num(r0.pc*100)}% → `:''}${num(r1.pc*100)}% do caminho</span></div></div>`
    +`<p>${an>0?(r1.falta?`Para sair até ${esc(mesAnoL(o.prazo||'2027-12'))}, faltavam ${brl(r0.falta)}. <b>Agora faltam ${brl(r1.falta)}.</b>`:`<b>Pelo previsto, já dá para sair até ${esc(mesAnoL(o.prazo||'2027-12'))}!</b>`):com&&p1.com<=p1.med?`Essa comissão já estava na conta: eu esperava ${brl(p1.med)} no mês e já entraram ${brl(p1.com)}. O que passar disso deixa você mais perto.`:cu>=l.valor?'O custo ficou igual ou maior que a venda, então ela não aproximou o objetivo.':r1.falta?'Essa entrada já estava prevista, então o caminho não mudou.':'Pelo previsto, o dinheiro para os objetivos já fecha.'}</p>`;
+  if(emp&&window.PALAVRA&&PALAVRA.mom.venda)h+=`<button type="button" class="pvL t" data-n="pvMom" data-v="venda"><span><small>${esc(PALAVRA.mom.venda.ref)}</small><b>${esc(PALAVRA.mom.venda.t)}</b></span>${ic('dir')}</button>`;
   h+='<div>'+(p1.passado?'':lin(p1.saldo<0?`Fechar ${mes}`:p0.saldo<0?`${maiusc(mes)} fechou!`:`${maiusc(mes)} já fecha`,p0.saldo<0?`faltavam ${brl(-p0.saldo)}`:`sobravam ${brl(p0.saldo)}`,p1.saldo<0?`faltam ${brl(-p1.saldo)}`:`sobram ${brl(p1.saldo)}`));
   if(emp){const q=Math.floor((+mk.slice(5)-1)/3),fq=somaV(S.lanc.filter(x=>x.tipo==='Entrada'&&x.conta==='Empresa'&&x.data.slice(0,4)===mk.slice(0,4)&&Math.floor((+x.data.slice(5,7)-1)/3)===q)),A=+alv().fat||0;if(A)h+=lin('Meta do trimestre',`${brl(fq)} de ${brl(A)}`,fq>=A?'Batida!':num(fq/A*100)+'%')}h+='</div>';
   if(emp&&!pt.c.length)h+=`<form id="nCusto" class="ptK"><label class="campo">Quanto custou produzir?<input name="v" type="number" inputmode="decimal" min="0.01" step="0.01" required placeholder="0" ${pt.sug?`value="${pt.sug}"`:''}></label><button class="btn cl">Descontar</button></form>`;
@@ -437,6 +462,9 @@ const ACT={area:b=>{if(b.dataset.v===U.area)scrollTo({top:0,behavior:RM.matches?
  ptG(b){const l=U.pt&&find(S.lanc,U.pt.id),x=find(M[b.dataset.k2],b.dataset.id),v=+b.dataset.v;if(!l||!x||!(v>0))return;const n=x.nome||x.item,c=+x.alvo||+x.custo||0;x.guardado=Math.round(((+x.guardado||0)+v)*100)/100;save('m');const g=addItem('lanc',{data:l.data,desc:'Guardado: '+n,valor:v,tipo:'Saída',conta:l.conta,cat:/reserva/i.test(n)?'Reserva':'Guardado',criado:Date.now()});U.pt.g.push({l:g.id,k:b.dataset.k2,id:x.id,v,n});vib(10);render();fillFotos();if(c&&x.guardado>=c){dl.append($('fx'));confetti()}},
  ptD(b){const g=U.pt&&U.pt.g.find(z=>z.l===b.dataset.id);if(!g)return;const x=find(M[g.k],g.id);if(x){x.guardado=Math.max(0,Math.round(((+x.guardado||0)-g.v)*100)/100);save('m')}delItem('lanc',g.l);U.pt.g=U.pt.g.filter(z=>z!==g);render();fillFotos()},
  ptX(){const pt=U.pt;if(!pt)return;pt.g.slice().forEach(g=>{const x=find(M[g.k],g.id);if(x)x.guardado=Math.max(0,Math.round(((+x.guardado||0)-g.v)*100)/100);delItem('lanc',g.l)});if(pt.g.length)save('m');[pt.id,...pt.c].forEach(i=>delItem('lanc',i));fecha(0,()=>{render();toast('Entrada apagada')})},
+ pvVer(b){pvAbre(b.dataset.k2||pvK())},
+ pvOk(b){const k=b.dataset.k2,d=pvD(k),novo=!d.ok;const n=dl.querySelector('[data-pv=nota]');if(n)d.n=n.value.trim();d.ok=true;save('d');if(novo&&k===pvK()){const r=rotDia().find(x=>/b[ií]blia/i.test(x.item));if(r&&!((D.rot[k]||{})[r.id])){D.rot[k]={...(D.rot[k]||{}),[r.id]:true};junto(r,true);U.prova=null;save('d')}}fecha(0,()=>{render();novo&&toast('Palavra guardada')})},
+ pvMom(b){pvMomento(b.dataset.v)},
  edRot(b){edRotina(b.dataset.id)},
  rotDia(b){U.rd=+b.dataset.v;pintaRot();const f=$('nRotD').querySelector('[aria-pressed=true]');f&&f.focus({preventScroll:true})},
  novaRot(){const id=uid(),L=rotDia(addDays(monday(new Date()),U.rd));M.rotina.push({id,hora:L.length?L[L.length-1].hora:'06:00',item:'Nova atividade',dias:[U.rd]});save('m');render();edRotina(id)},
@@ -465,7 +493,7 @@ function entrada(){if(RM.matches||U.area!=='hoje')return;const q=s=>[...hero.que
   q('topo').forEach((e,i)=>an(e,sobeY(-18),420,i*45));an(hero.querySelector('.n-olho .n-pt'),[{clipPath:'circle(0%)'},{clipPath:'circle(75%)'}],320,140);an(hero.querySelector('.n-olho span'),[{opacity:0,transform:'translateX(-8px)'},{opacity:1,transform:'none'}],380,190);
   q('lin').forEach((e,i)=>an(e,[{transform:'translateY(112%)'},{transform:'none'}],760,200+i*105));q('frase').forEach(e=>an(e,sobeY(12),560,420));q('cta').forEach(e=>an(e,sobeY(12),520,490));q('vidro').forEach((e,i)=>an(e,sobeY(34),640,[540,610,665][i]));
   an(barra,[{opacity:0,translate:'0 24px'},{opacity:1,translate:'0 0'}],480,620);an(mais,[{opacity:0,scale:.8},{opacity:1,scale:1}],420,700);Promise.all(A.map(a=>a.finished)).then(()=>A.forEach(a=>a.cancel())).catch(()=>{})}
-enter=function(){const hj=new Date().toDateString();let ja=true;try{ja=localStorage.getItem('n-ent')===hj;localStorage.setItem('n-ent',hj)}catch(e){}if(ja||scrollY>40)return;const f=$('nFoto'),espera=new Promise(r=>setTimeout(r,900));Promise.race([Promise.all([document.fonts?document.fonts.ready:0,f.decode?f.decode().catch(()=>{}):0]),espera]).then(()=>{pinta();entrada()})};
+enter=function(){const hj=new Date().toDateString();let ja=true;try{ja=localStorage.getItem('n-ent')===hj;localStorage.setItem('n-ent',hj)}catch(e){}setTimeout(pvTela,ja?60:300);if(ja||scrollY>40)return;const f=$('nFoto'),espera=new Promise(r=>setTimeout(r,900));Promise.race([Promise.all([document.fonts?document.fonts.ready:0,f.decode?f.decode().catch(()=>{}):0]),espera]).then(()=>{pinta();entrada()})};
 
 /* ---------- começar ---------- */
 if(!location.hash||location.hash==='#')history.replaceState(null,'','#hoje');
