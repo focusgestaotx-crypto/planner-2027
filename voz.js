@@ -65,11 +65,24 @@ const ucf=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s,LIG='de|do|da|dos|das|com|
 const limpa=(s,re)=>{let a,b=s.trim();do{a=b;const n=semA(b),m=new RegExp('^(?:'+(re||LIG)+')\\b[\\s,]*').exec(n);if(m)b=b.slice(m[0].length).trim();const f=new RegExp('[\\s,]+(?:'+LIG+')$').exec(semA(b));if(f)b=b.slice(0,f.index).trim()}while(a!==b);return b.replace(/^[\s,.;:-]+|[\s,.;:-]+$/g,'')};
 const titulo=s=>s.split(' ').map((w,i)=>/^(de|do|da|dos|das|e|com)$/i.test(w)&&i?w.toLowerCase():ucf(w)).join(' ');
 
-function entende(txt,{hoje=new Date(),nome=''}={}){
+/* "para a moto", "coloca 200 na reserva": acha o objetivo ou o desejo na frase. metas = [{v,n}] */
+const VG='guarda|guardar|guarde|guardei|guardamos|coloca|colocar|coloque|coloquei|bota|botar|bote|botei|poe|ponha|pus|separa|separar|separe|separei|manda|mandar|mande|mandei|joga|jogar|joguei|deposita|depositar|depositei|junta|juntar|juntei|transfere|transferir|transferi',
+  FR='(?:(?:a|o|as|os|um|uma|meu|minha|meus|minhas|da|do|de|dos|das|comprar|objetivo|meta|sonho|desejo|nossa|nosso)\\s+)*',COMUM=/^(comprar|juntar|passar|fazer|original|real|reais|para|quem|pensa|anos|casados|tesouro|direto|objetivo|meta|sonho|guardar|dinheiro|pagar|mais|novo|nova)$/;
+function achaDest(t,metas,solto){const n=semA(t);let bom=null;for(const m of metas){const T=semA(m.n).split(/[^a-z0-9]+/).filter(Boolean),W=T.filter(w=>w.length>3&&!COMUM.test(w));
+    for(const w of W){const x=new RegExp(solto?`()()()\\b${w}\\b`:`(?:^|[\\s,;.]+)(?:e\\s+)?(?:(?:quero|vou|pode|ja|eu|pra|para)\\s+)*(?:\\b(${VG})\\s+(?:(.{0,45}?)\\s+)?)?(direto\\s+)?\\b(?:para|pra|pro|na|no|em|nas|nos)\\s+${FR}${w}\\b(?:[\\s-]+(?:${T.join('|')}|de|da|do|dos|das)\\b)*(?=$|\\s*[,.!?;]|\\s+(?:e|hoje|ontem|agora|por|r\\$|\\d))`).exec(n);
+      if(x){const d={v:m.v,verbo:x[1]||'',meio:x[2]?t.slice(x.index+x[0].indexOf(x[2],x[0].indexOf(x[1])+x[1].length),x.index+x[0].indexOf(x[2],x[0].indexOf(x[1])+x[1].length)+x[2].length):'',dir:!!x[3],a:x.index,b:x.index+x[0].length};if(!bom||d.verbo&&!bom.verbo)bom=d}}}return bom}
+const GANHO=/\b(recebi|recebemos|ganhei|ganhamos|entrou|entraram|vendi|vendemos|venda|caiu|pingou|comissao|bicos?|freela|freelance|trampo|fechei|me pag\w+|entrada)\b/,quantia=x=>{const f=new Frase(x||'');return dinheiro(f)||solto(f)},SOBRA=/\b(esse|essa|este|isso|o|os|a|as|um|uma|dinheiro|valor|grana|tudo|metade|mais|la|direto|reais|real|contos?|de|hoje|agora|eu|quero|vou|pouco|ai|meu|minha|que|sobrou|tenho)\b/g;
+function comDest(t,metas,op){const n=semA(t);if(/\?$/.test(t)||/\b(agenda|agendar|reuniao|lembra\w*|lembre|compromisso|falta|faltam|quanto|gastei|paguei|comprei|gasto|consert\w+|gasolina)\b/.test(n))return null;
+  const d=achaDest(t,metas),so=x=>{const f=new Frase(x),v=dinheiro(f)||solto(f);return f.n.replace(SOBRA,' ').replace(/[^a-z0-9]/g,'')?null:v};
+  if(!d){const m=/^(guarda|guardar|guardei|separa|separar|separei|junta|juntar|juntei)\b/.exec(n);if(m){const x=t.slice(m[0].length),v=so(x);if(v!==null)return{i:'guarda',valor:v,dest:'',metade:/metade/.test(semA(x))}}return null}
+  let resto=(t.slice(0,d.a)+' '+t.slice(d.b)).replace(/\s+/g,' ').replace(/^[\s,.;]+/,'').trim(),meio=d.meio;if(!GANHO.test(semA(resto))&&GANHO.test(semA(meio))){resto=(resto+' '+meio).trim();meio=''}
+  if(GANHO.test(semA(resto))){const p=entende(resto,op);if(p.i==='entrada'||p.i==='venda'&&(d.verbo||d.dir)){const v=/\bmetade\b/.test(semA(meio))?p.valor/2:quantia(meio);if(v&&!p.valor&&!resto.match(/\d/))return{...p,valor:v,dest:d.v};return{...p,dest:d.v,parte:v&&(!p.valor||v<p.valor)?v:0}}return null}
+  if(d.verbo){const v=so(meio+' '+resto);if(v!==null)return{i:'guarda',valor:v,dest:d.v,metade:/\bmetade\b/.test(semA(meio))}}return null}
+function entende(txt,{hoje=new Date(),nome='',metas=[]}={}){
   let t=String(txt||'').replace(/\s+/g,' ').trim();if(!t)return{i:'nada'};
   const nm=semA(nome).replace(/[^a-z0-9 ]/g,''),ini=new RegExp('^(?:(?:ei|oi|ola|ok|hey|e ai|bom(?!\\s+dia)|entao|por favor|agora|olha|escuta)[\\s,]+)*'+(nm?'(?:'+nm+'\\b[\\s,]*)?':'')+'(?:(?:por favor|voce pode|pode|poderia|eu quero|quero|queria|preciso|eu preciso|da pra|consegue|eu)\\s+(?!fechar|parar|desligar|encerrar|deixar))*');
   const m0=ini.exec(semA(t));if(m0&&m0[0].length<t.length)t=t.slice(m0[0].length);
-  t=algarismos(t);const f=new Frase(t),n=f.n.replace(/[?!.]+$/,'').trim(),dt=p=>data(f,hoje,p),conto=/^(tenho|temos|tem)\b/.test(n)&&!/\?$/.test(t)&&!/\b(algum|alguma|alguma coisa|o que)\b/.test(n)&&/\b(as|a|meio)\s?\d|\d\s*(h|:|horas)|meio[ -]dia/.test(n),q=!conto&&(/\?$/.test(t)||/^(quant|qual|quais|o que|que |como |quando|onde|tem |tenho|falta|sera|me (?:diz|fala|diga|fale|conta quanto))/.test(n));
+  t=algarismos(t);if(metas.length){const x=comDest(t,metas,{hoje,nome});if(x)return x}const f=new Frase(t),n=f.n.replace(/[?!.]+$/,'').trim(),dt=p=>data(f,hoje,p),conto=/^(tenho|temos|tem)\b/.test(n)&&!/\?$/.test(t)&&!/\b(algum|alguma|alguma coisa|o que)\b/.test(n)&&/\b(as|a|meio)\s?\d|\d\s*(h|:|horas)|meio[ -]dia/.test(n),q=!conto&&(/\?$/.test(t)||/^(quant|qual|quais|o que|que |como |quando|onde|tem |tenho|falta|sera|me (?:diz|fala|diga|fale|conta quanto))/.test(n));
   // conversa
   if(/^(?:muito )?(obrigad|valeu|brigad)|^(?:pode )?(fechar|fecha|sair|encerrar|encerra|desligar|desliga)$|^(tchau|ate mais|ate logo|so isso|era so isso|por hoje e so|mais nada|nada nao|nao,? obrigad)/.test(n))return{i:'fim',grato:/brigad|valeu/.test(n)};
   if(/^(para|pare|parar|silencio|quieto|chega|cala a boca|fica quieto|pode parar)$/.test(n))return{i:'cala'};
@@ -105,7 +118,7 @@ function entende(txt,{hoje=new Date(),nome=''}={}){
   if((m=/\b(?:peso|pesando|pesei)\b\D*(\d{2,3}(?:[.,]\d+)?)(?:\s*(?:kg|quilos?|kilos?))?(?:\s+e\s+(\d{1,3}|meio))?/.exec(n))&&+num(m[1])>=30){const g=m[2]==='meio'?.5:m[2]?+m[2]/(m[2].length>2?1000:10):0;return{i:'peso',valor:num(m[1])+g}}
   if(/\b(mandei|enviei|fiz|prospectei|contatei|chamei)\b/.test(n)&&(m=/(\d+|\buma?\b)\s*(?:novos? |novas? )?(mensage\w*|contatos?|empresas?|follow[\s-]?ups?|retornos?|clientes?)/.exec(n)))return{i:'prosp',n:/^u/.test(m[1])?1:+m[1],f:/^(follow|retorno)/.test(m[2])};
   // dinheiro
-  const vz=/\b(vendi|vendemos|venda|vendas|fechei)\b/.test(n),ga=/\b(gastei|paguei|comprei|gasto|gastos|despesa|torrei|gastamos|pagamos|compramos)\b/.test(n),en=/\b(recebi|entrou|ganhei|caiu|pingou|comissao|me pagou|me pagaram|entrada|recebemos)\b/.test(n);
+  const vz=/\b(vendi|vendemos|venda|vendas|fechei)\b/.test(n),ga=/\b(gastei|paguei|comprei|gasto|gastos|despesa|torrei|gastamos|pagamos|compramos)\b/.test(n),bico=/\b(bicos?|freela|freelance|trampo|dinheiro extra|renda extra|servico extra)\b/.test(n)&&/\d/.test(n),en=bico&&!ga||/\b(recebi|entrou|ganhei|caiu|pingou|comissao|me pagou|me pagaram|entrada|recebemos)\b/.test(n);
   if((vz||en)&&!/^comprei|^gastei|^paguei/.test(n)){
     const quando=dt(true);let v=dinheiro(f);const cada=!!f.acha(/\b(?:cada(?: um)?|a unidade|por unidade)\b/);
     if(vz){f.acha(/\b(?:lanca|lancar|registra|registrar|anota|anotar|fiz|fechei|nova|mais)?\s*(?:a |uma |1 )?(?:vendi|vendemos|venda|vendas|fechei)\b(?:\s+de\b)?/);
@@ -115,7 +128,7 @@ function entende(txt,{hoje=new Date(),nome=''}={}){
       const r=limpa(f.resto());if(!wb)prod=r;else if(!cli&&r)cli=r;
       if(!v){v=0}if(cada&&v)v*=qt||1;if(!v&&!wb){v=solto(f)}
       const nq=qt||1;return{i:'venda',valor:Math.round(v*100)/100,qtd:nq,prod:prod||'venda',cli:titulo(cli),desc:ucf([wb?(nq>1?nq+' windbanners':'windbanner'):(qt>1?qt+' ':'')+prod,titulo(cli)].filter(Boolean).join(' '))||'Venda',data:quando}}
-    if(!v)v=solto(f);const com=/comissao/.test(n);f.acha(/\b(?:recebi|recebemos|entrou|entraram|ganhei|caiu|pingou|me pagou|me pagaram|registra|lanca|anota)\b/);com&&f.acha(/\b(?:de |uma |a )?comissao\b/);f.acha(/\b(?:uma )?entrada\b/);
+    if(!v)v=solto(f);const com=/comissao/.test(n);f.acha(/\b(?:recebi|recebemos|entrou|entraram|ganhei|caiu|pingou|me pagou|me pagaram|registra|lanca|anota)\b/);bico&&f.acha(/\b(?:fiz|peguei|fechei|deu)\b/);com&&f.acha(/\b(?:de |uma |a )?comissao\b/);f.acha(/\b(?:uma )?entrada\b/);
     return{i:'entrada',valor:v,com,desc:com?'Comissão'+((x=>x?': '+x:'')(limpa(f.resto()))):ucf(limpa(f.resto()))||'Entrada',data:quando}}
   if(ga||/\b(reais|real|r\$|contos?)\b|r\$/.test(n)&&!/\b(marca|marcar|agenda|agendar|reuniao|lembra)\b/.test(n)){
     const quando=dt(true);let v=dinheiro(f);f.acha(/\b(?:registra|registrar|lanca|lancar|anota|anotar|coloca|colocar|poe)\b/);const pg=!!f.acha(/\b(?:paguei|pagamos)\b/);f.acha(/\b(?:gastei|gastamos|comprei|compramos|torrei|(?:um |uma )?(?:gastos?|despesa))\b/);if(!v)v=solto(f);
@@ -130,7 +143,10 @@ function entende(txt,{hoje=new Date(),nome=''}={}){
   if(m=/^(?:minha |meu |meus |minhas |a |o |as |os )?([a-z ]{3,20})$/.exec(n))return{i:'talvez',alvo:m[1],texto:t};
   return{i:'nao',texto:t}}
 /* resposta a uma pergunta que o assistente fez: completa só o que falta ou corrige */
-function completa(p,txt,{hoje=new Date()}={}){const f=new Frase(algarismos(String(txt||'').replace(/\s+/g,' ').trim())),r={...p};let mudou=false;
+function completa(p,txt,{hoje=new Date(),metas=[]}={}){let tt=algarismos(String(txt||'').replace(/\s+/g,' ').trim());const r={...p};let mudou=false;
+  if(/^(entrada|venda|guarda)$/.test(p.i)){if(p.i!=='guarda'&&/\b(deixa|deixar|fica|mantem)\b.*\bconta\b|\bnao guard/.test(semA(tt)))return{...r,dest:'',parte:0};
+    const d=achaDest(tt,metas)||p.falta==='dest'&&achaDest(tt,metas,true);if(d){r.dest=d.v;mudou=true;const v=d.verbo?quantia(d.meio):0;if(p.i==='guarda'){if(v)r.valor=v}else r.parte=v&&(!p.valor||v<p.valor)?v:/metade/.test(semA(d.meio))?p.valor/2:0;tt=(tt.slice(0,d.a)+' '+tt.slice(d.b)).trim();if(!tt)return r}else if(p.falta==='dest')return null}
+  const f=new Frase(tt);
   if(p.i==='agenda'){const h=hora(f),d=data(f,hoje,false);if(h){r.hora=h.hora;r.chute=!!h.chute;mudou=true}if(d){r.data=d;mudou=true}
     if(p.falta==='titulo'&&!mudou){const x=limpa(f.resto());if(x){r.titulo=ucf(x);mudou=true}}}
   else if('valor' in p){const c=/\bcada\b/.test(f.n),v=dinheiro(f)||solto(f);if(v>0){r.valor=c&&p.qtd?v*p.qtd:v;mudou=true}
