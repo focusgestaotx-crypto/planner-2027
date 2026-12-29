@@ -549,7 +549,7 @@ const vzVai=x=>{vzMostra(`Abrindo ${x[0]}.`);vzModo('falando');vzFala(`Abrindo $
 function vzResponde(p){const mk=atualM(),mn=maiusc(mesNome(mk));switch(p.i){
   case'resumo':return vzResumo();
   case'qhora':{const d=new Date();return vzResp(`São ${hm(d.getHours()*60+d.getMinutes())}, ${d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}.`)}
-  case'quem':return vzResp(`Eu sou ${C.nome}, a voz do seu planner. Registro, respondo e lembro você do que importa. Se quiser outro nome, diga: muda seu nome para, e o nome.`);
+  case'quem':return vzResp(`Eu sou ${C.nome}, a voz do seu planner. Registro, respondo e mostro o que importa. Se quiser outro nome, diga: muda seu nome para, e o nome.`);
   case'ajuda':return vzResp('Fale do seu jeito. Eu registro gasto, venda, entrada, compromisso, água, peso e o que você concluiu. Também conto como está o dia, o mês, as contas e os sonhos, leio a Palavra e abro qualquer tela.',{h:vzL([['Dinheiro','“Gastei 40 no mercado”'],['Venda','“Vendi 2 windbanners por 560”'],['Agenda','“Dentista dia 20 às 9h”'],['Dia','“Treino feito”, “bebi água”'],['Perguntas','“Como está o mês?”'],['Palavra','“Conta a história para as crianças”'],['Conversa','“Me chama de…”, “desfaz”, “pode fechar”']]),dicas:VZD.slice(0,4)});
   case'qagua':{const n=nAgua();return vzResp(n>=12?'Meta de água batida: 3 litros.':`Você bebeu ${num(n*.25,2)} litros. Faltam ${num(3-n*.25,2)} para a meta.`,{dicas:['Bebi um copo de água']})}
   case'qprox':{const x=proximo(itens());return vzResp(x?`${parte1(x.t)[0]}${x.h?', às '+x.h:''}.${parte1(x.t)[1]?' '+maiusc(parte1(x.t)[1])+'.':''}`:`Nada em aberto por hoje, ${C.vc}. Descanse.`,{dicas:x?['Feito']:[]})}
