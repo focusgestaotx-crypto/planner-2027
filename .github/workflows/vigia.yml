@@ -10,7 +10,7 @@ permissions:
   contents: read
 # ao trocar de domínio, mude só esta linha
 env:
-  ENDERECO: https://focusgestaotx-crypto.github.io/planner-2027/
+  ENDERECO: https://planner-2027.focusgestaotx.workers.dev/
 jobs:
   vigia:
     runs-on: ubuntu-latest
