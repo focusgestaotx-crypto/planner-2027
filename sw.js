@@ -1,6 +1,6 @@
-// Planner 2027: guarda o app no aparelho (abre sem internet), recebe os lembretes
+// Planner: guarda o app no aparelho (abre sem internet), recebe os lembretes
 // e abre o app ao tocar na notificação.
-const VERSAO = 'planner-2027-v31';
+const VERSAO = 'planner-2027-v32';
 const BASE = ['./', './index.html', './supabase.js', './591.supabase.js', './taco.js', './fit.js', './palavra.js', './voz.js', './voz-ia.js', './palavra-2027-01.js', './palavra-2027-02.js', './palavra-2027-03.js', './palavra-2027-04.js', './palavra-2027-05.js', './palavra-2027-06.js', './palavra-2027-07.js', './palavra-2027-08.js', './palavra-2027-09.js', './palavra-2027-10.js', './palavra-2027-11.js', './palavra-2027-12.js', './geist.woff2', './novo.css', './cena.jpg', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
@@ -59,7 +59,7 @@ self.addEventListener('fetch', e => {
 self.addEventListener('push', e => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch (_) { d = { body: e.data && e.data.text() }; }
-  e.waitUntil(self.registration.showNotification(d.title || 'Planner 2027', {
+  e.waitUntil(self.registration.showNotification(d.title || 'Planner', {
     body: d.body || '',
     icon: 'icon-192.png',
     badge: 'icon-192.png',
