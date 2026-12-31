@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-38pdC9ThrgdjaPUVYe/3LhLLjjcZrEeT/28F+yQvgPY=' 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-A218ybrMgrT7KYHJxX0A4YMCQ78L9D50+hESLJBPQHE=' 'sha256-s5ZzEAnqJg6gw2a4jSY6tks2fhgUYPuZ93ir22Hh2sw='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://xwfiqkiorhoioottozil.supabase.co https://image.tmdb.org https://covers.openlibrary.org https://archive.org https://*.archive.org https://books.google.com https://books.googleusercontent.com; connect-src 'self' https://xwfiqkiorhoioottozil.supabase.co wss://xwfiqkiorhoioottozil.supabase.co; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-38pdC9ThrgdjaPUVYe/3LhLLjjcZrEeT/28F+yQvgPY=' 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-DnlbaEdyWHIrtQznX+HbBgFra0mRacFy31HJPNyrDsI=' 'sha256-s5ZzEAnqJg6gw2a4jSY6tks2fhgUYPuZ93ir22Hh2sw='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://xwfiqkiorhoioottozil.supabase.co https://image.tmdb.org https://covers.openlibrary.org https://archive.org https://*.archive.org https://books.google.com https://books.googleusercontent.com; connect-src 'self' https://xwfiqkiorhoioottozil.supabase.co wss://xwfiqkiorhoioottozil.supabase.co; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <title>Planner</title>
 <script>try{if(window.top!==window.self&&location.protocol==="https:")document.documentElement.style.display="none"}catch(e){document.documentElement.style.display="none"}try{if(localStorage.getItem("menuCol")==="1")document.documentElement.classList.add("col");var t=localStorage.getItem("tema");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
@@ -3000,7 +3000,7 @@ function rota(){const v=cur(),[a,k]=onde(v),era=U.area,antesA=a==='config'&&era&
   const d=mudouA?Math.sign(AR.indexOf(a)-AR.indexOf(era)):Math.sign((AB[a]||[]).findIndex(t=>t[0]===k)-(AB[a]||[]).findIndex(t=>t[0]===eraK));R.style.setProperty('--dir',d||1);R.style.setProperty('--ar',Math.max(0,AR.indexOf(a)));
   pintaAbas();pintaCapa();marcas();
   if(era&&(mudouA||eraK!==k)){const w=document.querySelector('.view.on>.wrap');animaTroca(mudouA?[$('nCopia'),$('nVidros'),w]:[w])}
-  document.title=(a==='config'?'Segurança':NM[a][1])+' · Planner 2027'}
+  document.title=(a==='config'?'Segurança':NM[a][1])+' · Planner'}
 function vai(a,k,topo){const T=AB[a].find(t=>t[0]===(k||U.aba[a]))||AB[a][0],y0=main.offsetTop,ficou=a===U.area&&!topo,y=scrollY,sob=y0-8;if(T[3])guardaSt(T[2],T[3]);U.aba[a]=T[0];vib(6);$('toast').classList.remove('on');
   const era=onde(cur()),nova='#'+T[2];if(location.hash!==nova&&!(cur()===T[2])){U.alvoY=ficou?sob:0;U.alvoS=ficou&&y<sob-40;location.hash=nova}else{stAplica(T[2]);render();rota();rolaAba(ficou?sob:0,ficou&&y<sob-40)}}
 /* tocar numa aba leva a tela até o conteúdo dela; a capa só aparece ao entrar na área */

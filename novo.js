@@ -202,7 +202,7 @@ function rota(){const v=cur(),[a,k]=onde(v),era=U.area,antesA=a==='config'&&era&
   const d=mudouA?Math.sign(AR.indexOf(a)-AR.indexOf(era)):Math.sign((AB[a]||[]).findIndex(t=>t[0]===k)-(AB[a]||[]).findIndex(t=>t[0]===eraK));R.style.setProperty('--dir',d||1);R.style.setProperty('--ar',Math.max(0,AR.indexOf(a)));
   pintaAbas();pintaCapa();marcas();
   if(era&&(mudouA||eraK!==k)){const w=document.querySelector('.view.on>.wrap');animaTroca(mudouA?[$('nCopia'),$('nVidros'),w]:[w])}
-  document.title=(a==='config'?'Segurança':NM[a][1])+' · Planner 2027'}
+  document.title=(a==='config'?'Segurança':NM[a][1])+' · Planner'}
 function vai(a,k,topo){const T=AB[a].find(t=>t[0]===(k||U.aba[a]))||AB[a][0],y0=main.offsetTop,ficou=a===U.area&&!topo,y=scrollY,sob=y0-8;if(T[3])guardaSt(T[2],T[3]);U.aba[a]=T[0];vib(6);$('toast').classList.remove('on');
   const era=onde(cur()),nova='#'+T[2];if(location.hash!==nova&&!(cur()===T[2])){U.alvoY=ficou?sob:0;U.alvoS=ficou&&y<sob-40;location.hash=nova}else{stAplica(T[2]);render();rota();rolaAba(ficou?sob:0,ficou&&y<sob-40)}}
 /* tocar numa aba leva a tela até o conteúdo dela; a capa só aparece ao entrar na área */
